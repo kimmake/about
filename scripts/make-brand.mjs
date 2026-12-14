@@ -27,26 +27,29 @@ const og = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="${base}/css/fonts.css">
 <style>
   html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-  body{background:#FBF9F3 url('${base}/assets/textures/paper.png');font-family:Pretendard;color:#19231B;position:relative}
-  .frame{position:absolute;inset:22px;border:1.5px solid rgba(48,75,57,.25)}
-  .frame::after{content:'';position:absolute;inset:8px;border:1px solid rgba(48,75,57,.12)}
-  .plant{position:absolute;bottom:-6px;height:580px}
-  .l{left:-92px}.r{right:-118px}
-  .copy{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .logo{width:150px}
-  .label{margin-top:14px;font-size:19px;letter-spacing:.24em;padding-left:.24em;color:rgba(25,35,27,.62);font-weight:500}
-  h1{margin:58px 0 0;font-family:MaruBuri;font-weight:600;font-size:56px;letter-spacing:-.02em;line-height:1.3}
-  p{margin:20px 0 0;font-family:MaruBuri;font-size:25px;line-height:1.6;color:rgba(25,35,27,.72)}
+  body{background:#F4F1DE;font-family:Pretendard;color:#133D28;position:relative;letter-spacing:-.02em}
+  .top{position:absolute;left:0;right:0;top:0;height:400px;background:#133D28}
+  .top::after{content:'';position:absolute;left:0;right:0;top:399px;height:17px;
+    background:radial-gradient(circle at 50% 1px,#133D28 16px,transparent 16.5px) 0 0/32px 17px repeat-x}
+  .copy{position:absolute;left:84px;top:70px;color:#F4F1DE}
+  .logo{width:200px;display:block;margin-left:-6px}
+  .label{margin-top:6px;font-size:19px;font-weight:500;letter-spacing:.16em;color:rgba(244,241,222,.72)}
+  h1{margin:44px 0 0;font-family:MaruBuri;font-weight:700;font-size:64px;line-height:1.2;letter-spacing:-.04em}
+  .lead{position:absolute;left:84px;top:470px;font-size:26px;line-height:1.55;color:#4B6452}
+  .arch{position:absolute;right:96px;top:52px;width:370px;height:487px}
+  .arch::before{content:'';position:absolute;inset:-10px;border:2.5px solid #C1D76F;border-radius:999px 999px 40px 40px}
+  .win{position:absolute;inset:0;border-radius:999px 999px 32px 32px;background:#E2E9C8;overflow:hidden}
+  .win img{position:absolute;left:3%;bottom:0;width:94%;height:96%;object-fit:contain;object-position:50% 100%}
 </style></head><body>
-<div class="frame"></div>
-<img class="plant l" src="${base}/assets/plants/01-lily.webp">
-<img class="plant r" src="${base}/assets/plants/02-camellia.webp">
+<div class="top"></div>
 <div class="copy">
-  <img class="logo" src="${base}/assets/brand/about-logo.svg">
+  <img class="logo" src="${base}/assets/brand/about-logo-ivory.svg">
   <div class="label">청년 카운슬링 레이블</div>
-  <h1>나는 어떤 식물일까요?</h1>
-  <p>18개의 질문으로 알아보는 나의 성향 이야기</p>
-</div></body></html>`;
+  <h1>나는 어떤 꽃일까요?</h1>
+</div>
+<p class="lead">당신의 마음속에는<br>어떤 꽃이 자라고 있을까요?</p>
+<div class="arch"><div class="win"><img src="${base}/assets/plants/01-lily.webp"></div></div>
+</body></html>`;
 
 await shot(og, { width: 1200, height: 630, path: 'assets/brand/og.png' });
 // 용량을 줄이기 위해 JPEG 로도 저장 (메타 태그는 og.jpg 사용)

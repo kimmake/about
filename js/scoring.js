@@ -100,3 +100,61 @@ export function buildQuestionOrder(questions, random = Math.random) {
   // 이론상 도달하지 않지만, 안전하게 섞기만 한 순서를 반환
   return [...shuffle(behavior, random), ...shuffle(motive, random)];
 }
+
+/**
+ * 키워드 27개를 9개씩 3번에 나눠 보여 줍니다.
+ * 한 번에 유형마다 키워드가 정확히 1개씩 들어가므로 어느 유형도 유리하지 않습니다.
+ * @returns {Array<Array<{id: string, type: number, word: string}>>}
+ */
+export function buildKeywordRounds(keywords, rounds = 3, random = Math.random) {
+  const result = Array.from({ length: rounds }, () => []);
+  for (const type of TYPE_IDS) {
+    const own = shuffle(keywords.filter((k) => k.type === type), random);
+    if (own.length !== rounds) throw new Error(`유형 ${type}의 키워드는 ${rounds}개여야 합니다.`);
+    own.forEach((k, i) => result[i].push(k));
+  }
+  return result.map((round) => shuffle(round, random));
+}
+
+/* ---------------- 결과 화면의 2위·하위 순위 ---------------- */
+
+/** 결과 판정과 같은 순서: 최종 점수 → 일반 문항 점수 → 동기 문항 점수 (높을수록 앞) */
+export function compareScores(a, b) {
+  return b.total - a.total || b.general - a.general || b.motive - a.motive;
+}
+
+/**
+ * 결과로 정해진 유형을 뺀 나머지 8개 유형에서
+ *   - second: 점수가 두 번째로 높은 유형(들)
+ *   - bottom: 점수가 가장 낮은 쪽부터 최소 2개 유형이 채워질 때까지의 묶음들
+ * 을 돌려줍니다.
+ * 세 기준이 모두 같은 유형끼리는 순서를 정할 근거가 없으므로 같은 묶음(공동 순위)으로 둡니다.
+ * 유형 번호나 무작위로 순서를 정하지 않습니다.
+ *
+ * rank 는 결과 유형을 1위로 두었을 때의 순위입니다. (예: 2위, 공동 8위)
+ * @returns {{second: {rank: number, types: number[]} | null, bottom: Array<{rank: number, types: number[]}>}}
+ */
+export function rankNeighbors(scores, resultType) {
+  const rest = scores.filter((s) => s.type !== resultType).sort(compareScores);
+  const groups = [];
+  let better = 1; // 결과 유형
+  for (const s of rest) {
+    const last = groups[groups.length - 1];
+    if (last && compareScores(last.items[0], s) === 0) {
+      last.items.push(s);
+    } else {
+      groups.push({ rank: better + 1, items: [s] });
+    }
+    better += 1;
+  }
+  const pack = (g) => ({ rank: g.rank, types: g.items.map((s) => s.type).sort((a, b) => a - b) });
+
+  const second = groups.length ? pack(groups[0]) : null;
+  const bottom = [];
+  let count = 0;
+  for (let i = groups.length - 1; i >= 1 && count < 2; i--) {
+    bottom.push(pack(groups[i]));
+    count += groups[i].items.length;
+  }
+  return { second, bottom };
+}

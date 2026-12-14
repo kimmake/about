@@ -7,19 +7,20 @@ export const STORY_WIDTH = 1080;
 export const STORY_HEIGHT = 1920;
 
 const COLORS = {
-  ivory: '#F8F5EC',
-  paper: '#FBF9F3',
-  forest: '#19231B',
-  green: '#304B39',
-  sage: '#A6B59A',
-  sageInk: '#5F7357',
-  soft: 'rgba(25, 35, 27, 0.72)',
-  mute: 'rgba(25, 35, 27, 0.5)',
+  cream: '#F4F1DE',
+  forest: '#133D28',
+  lime: '#C1D76F',
+  sage: '#E2E9C8',
+  olive: '#5F7F27',
+  ink: '#133D28',
+  ink2: '#4B6452',
+  ink3: '#7C8F7D',
+  on2: 'rgba(244, 241, 222, 0.74)',
 };
 
-const FONT_TITLE = "'MaruBuri', 'Noto Serif KR', serif";
 const FONT_BODY = "'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
-const FONT_EN = "'Cormorant Garamond', 'Times New Roman', serif";
+const FONT_SERIF = "'MaruBuri', 'Noto Serif KR', serif";
+const FONT_LATIN = "'Cormorant Garamond', 'Times New Roman', serif";
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -35,11 +36,11 @@ async function ensureFonts() {
   if (!document.fonts) return;
   const sample = '가나다ABout0123';
   await Promise.allSettled([
-    document.fonts.load(`600 64px 'MaruBuri'`, sample),
-    document.fonts.load(`400 36px 'MaruBuri'`, sample),
-    document.fonts.load(`400 32px 'Pretendard'`, sample),
-    document.fonts.load(`500 32px 'Pretendard'`, sample),
-    document.fonts.load(`italic 400 34px 'Cormorant Garamond'`, 'Lilium'),
+    document.fonts.load(`700 64px 'MaruBuri'`, sample),
+    document.fonts.load(`400 38px 'MaruBuri'`, sample),
+    document.fonts.load(`600 30px 'Pretendard'`, sample),
+    document.fonts.load(`500 34px 'Pretendard'`, sample),
+    document.fonts.load(`italic 400 44px 'Cormorant Garamond'`, 'Lilium'),
   ]);
 }
 
@@ -82,20 +83,30 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+/** 아치: 위는 반원, 아래 모서리는 r 만큼 둥글게 */
+function archPath(ctx, x, y, w, h, r) {
+  const half = w / 2;
+  ctx.beginPath();
+  ctx.moveTo(x, y + half);
+  ctx.arc(x + half, y + half, half, Math.PI, 0);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.closePath();
+}
+
 /**
+ * 화면의 결과 페이지와 같은 구성: 위 초록 블록(물결 끝선) + 아치 창 속 꽃 + 아래 크림 바탕
+ * 인스타그램 스토리 위·아래 UI에 가리지 않도록 중요한 내용은 y 150~1700 사이에 둡니다.
  * @param {{
  *   title: string, latin: string, keywords: string[], tagline: string[],
- *   imageSrc: string, logoSrc: string, textureSrc: string, footer?: string
+ *   imageSrc: string, logoSrc: string, footer?: string
  * }} data
  * @returns {Promise<HTMLCanvasElement>}
  */
 export async function drawStoryCanvas(data) {
-  const [, plant, logo, texture] = await Promise.all([
-    ensureFonts(),
-    loadImage(data.imageSrc),
-    loadImage(data.logoSrc),
-    loadImage(data.textureSrc).catch(() => null),
-  ]);
+  const [, plant, logo] = await Promise.all([ensureFonts(), loadImage(data.imageSrc), loadImage(data.logoSrc)]);
 
   const W = STORY_WIDTH;
   const H = STORY_HEIGHT;
@@ -105,85 +116,88 @@ export async function drawStoryCanvas(data) {
   const ctx = canvas.getContext('2d');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-
-  // 바탕 + 종이 질감
-  ctx.fillStyle = COLORS.paper;
-  ctx.fillRect(0, 0, W, H);
-  if (texture) {
-    ctx.save();
-    ctx.globalAlpha = 0.7;
-    ctx.fillStyle = ctx.createPattern(texture, 'repeat');
-    ctx.fillRect(0, 0, W, H);
-    ctx.restore();
-  }
-
-  // 엽서 테두리
-  ctx.strokeStyle = 'rgba(48, 75, 57, 0.28)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(54, 54, W - 108, H - 108);
-  ctx.strokeStyle = 'rgba(48, 75, 57, 0.14)';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(68, 68, W - 136, H - 136);
-
   const cx = W / 2;
 
-  // 로고 (인스타그램 상단 UI를 피해 y 200 아래부터)
-  const logoW = 232;
-  const logoH = logoW * (logo.naturalHeight / logo.naturalWidth || 0.25);
-  ctx.drawImage(logo, cx - logoW / 2, 214, logoW, logoH);
+  // 바탕(크림) + 위 초록 블록 + 물결 끝선
+  ctx.fillStyle = COLORS.cream;
+  ctx.fillRect(0, 0, W, H);
+  const topH = 900;
+  const bump = 27;
+  ctx.fillStyle = COLORS.forest;
+  ctx.fillRect(0, 0, W, topH);
+  for (let x = bump; x < W + bump; x += bump * 2) {
+    ctx.beginPath();
+    ctx.arc(x, topH, bump, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
-  // 안내 문구
-  ctx.fillStyle = COLORS.soft;
-  ctx.font = `400 36px ${FONT_BODY}`;
-  ctx.fillText('당신의 마음을 닮은 식물은', cx, 400);
+  // 로고(아이보리) + 안내 문구
+  const logoW = 250;
+  const logoH = logoW * (logo.naturalHeight / logo.naturalWidth || 0.35);
+  ctx.drawImage(logo, cx - logoW / 2, 168, logoW, logoH);
+  ctx.fillStyle = COLORS.on2;
+  ctx.font = `500 34px ${FONT_BODY}`;
+  ctx.fillText('당신의 마음을 닮은 식물은', cx, 336);
 
-  // 식물 일러스트 (3:4)
-  const plantW = 600;
-  const plantH = plantW * (plant.naturalHeight / plant.naturalWidth || 4 / 3);
-  ctx.drawImage(plant, cx - plantW / 2, 430, plantW, plantH);
-  let y = 430 + plantH;
+  // 아치 창 + 꽃 일러스트
+  const arch = { w: 600, h: 790 };
+  arch.x = cx - arch.w / 2;
+  arch.y = 408;
+  ctx.strokeStyle = COLORS.lime;
+  ctx.lineWidth = 4;
+  archPath(ctx, arch.x - 16, arch.y - 16, arch.w + 32, arch.h + 32, 58);
+  ctx.stroke();
+  archPath(ctx, arch.x, arch.y, arch.w, arch.h, 46);
+  ctx.fillStyle = COLORS.sage;
+  ctx.fill();
+  ctx.save();
+  archPath(ctx, arch.x, arch.y, arch.w, arch.h, 46);
+  ctx.clip();
+  const plantH = arch.h * 0.96;
+  const plantW = plantH * (plant.naturalWidth / plant.naturalHeight || 0.75);
+  ctx.drawImage(plant, cx - plantW / 2, arch.y + arch.h - plantH, plantW, plantH);
+  ctx.restore();
 
   // 학명
-  ctx.fillStyle = COLORS.sageInk;
-  ctx.font = `italic 400 38px ${FONT_EN}`;
-  y += 54;
+  let y = arch.y + arch.h + 100;
+  ctx.fillStyle = COLORS.olive;
+  ctx.font = `italic 400 44px ${FONT_LATIN}`;
   ctx.fillText(data.latin, cx, y);
 
   // 결과명 (번호 포함 하나의 제목)
-  ctx.fillStyle = COLORS.forest;
-  const titleSize = fitFont(ctx, data.title, { weight: 600, family: FONT_TITLE, max: 68, min: 44, width: 880 });
+  ctx.fillStyle = COLORS.ink;
+  const titleSize = fitFont(ctx, data.title, { weight: 700, family: FONT_SERIF, max: 66, min: 46, width: 900 });
   y += Math.round(titleSize * 1.4);
   ctx.fillText(data.title, cx, y);
 
   // 대표 키워드 3개
-  y += 52;
+  y += 44;
   const pillH = 66;
-  const gap = 16;
-  let pillFont = 32;
+  const gap = 14;
+  let pillFont = 30;
   let widths;
-  for (; pillFont >= 24; pillFont -= 1) {
-    ctx.font = `500 ${pillFont}px ${FONT_BODY}`;
+  for (; pillFont >= 22; pillFont -= 1) {
+    ctx.font = `600 ${pillFont}px ${FONT_BODY}`;
     widths = data.keywords.map((k) => ctx.measureText(k).width + 56);
     if (widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1) <= 900) break;
   }
   const total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
   let x = cx - total / 2;
-  ctx.lineWidth = 2;
   data.keywords.forEach((word, i) => {
     roundRect(ctx, x, y, widths[i], pillH, pillH / 2);
-    ctx.strokeStyle = 'rgba(48, 75, 57, 0.42)';
-    ctx.stroke();
-    ctx.fillStyle = COLORS.green;
+    ctx.fillStyle = COLORS.lime;
+    ctx.fill();
+    ctx.fillStyle = COLORS.forest;
     ctx.fillText(word, x + widths[i] / 2, y + pillH / 2 + pillFont * 0.36);
     x += widths[i] + gap;
   });
   y += pillH;
 
   // 한 줄 소개
-  ctx.fillStyle = COLORS.forest;
-  ctx.font = `400 38px ${FONT_TITLE}`;
-  const lines = data.tagline.flatMap((line) => wrapWords(ctx, line, 860));
-  y += 86;
+  ctx.fillStyle = COLORS.ink2;
+  ctx.font = `400 38px ${FONT_SERIF}`;
+  const lines = data.tagline.flatMap((line) => wrapWords(ctx, line, 880));
+  y += 92;
   lines.forEach((line, i) => {
     let text = line;
     if (i === 0) text = `“${text}`;
@@ -193,9 +207,9 @@ export async function drawStoryCanvas(data) {
 
   // 하단 주소
   if (data.footer) {
-    ctx.fillStyle = COLORS.mute;
-    ctx.font = `italic 400 32px ${FONT_EN}`;
-    ctx.fillText(data.footer, cx, H - 128);
+    ctx.fillStyle = COLORS.ink3;
+    ctx.font = `500 28px ${FONT_BODY}`;
+    ctx.fillText(data.footer, cx, H - 96);
   }
 
   return canvas;

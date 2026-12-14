@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>나는 어떤 식물일까요? · ABout</title>
-  <meta name="description" content="당신의 마음속에는 어떤 식물이 자라고 있을까요? 18개의 질문으로 알아보는 나의 성향 이야기">
-  <meta name="theme-color" content="#19231B">
+  <title>나는 어떤 꽃일까요? · ABout</title>
+  <meta name="description" content="당신의 마음속에는 어떤 꽃이 자라고 있을까요?">
+  <meta name="theme-color" content="#133D28">
   <meta name="format-detection" content="telephone=no">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ABout">
-  <meta property="og:title" content="나는 어떤 식물일까요? · ABout">
-  <meta property="og:description" content="당신의 마음속에는 어떤 식물이 자라고 있을까요? 18개의 질문으로 알아보는 나의 성향 이야기">
+  <meta property="og:title" content="나는 어떤 꽃일까요? · ABout">
+  <meta property="og:description" content="당신의 마음속에는 어떤 꽃이 자라고 있을까요?">
   <meta property="og:image" content="/assets/brand/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,125 +21,136 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preload" href="/assets/fonts/MaruBuri-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/MaruBuri-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/MaruBuri-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/plants/thumb/01-lily.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
   <script type="module" src="/js/app.js"></script>
 </head>
-<body data-theme="forest">
-  <div class="grain" aria-hidden="true"></div>
-
+<body>
   <main class="app" id="app">
 
     <!-- 1. 메인 -->
     <section class="screen screen--intro" data-screen="intro" aria-labelledby="intro-title">
-      <div class="intro">
-        <header class="intro__brand">
-          <img class="intro__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="276" height="69">
-          <p class="intro__label">청년 카운슬링 레이블</p>
-        </header>
-
-        <div class="intro__sprig" data-sprig="intro"></div>
-
-        <div class="intro__copy">
-          <h1 class="intro__title" id="intro-title" tabindex="-1">나는 어떤 식물일까요?</h1>
-          <p class="intro__lead">당신의 마음속에는<br>어떤 식물이 자라고 있을까요?</p>
-          <p class="intro__desc">18개의 질문으로 알아보는 나의 성향 이야기</p>
+      <header class="intro-top scallop">
+        <img class="intro-top__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
+        <p class="intro-top__label">청년 카운슬링 레이블</p>
+        <h1 class="intro-top__title" id="intro-title" tabindex="-1">나는 어떤 꽃일까요?</h1>
+        <div class="arch arch--intro" aria-hidden="true">
+          <div class="arch__window flowers" data-ref="introFlowers"></div>
         </div>
+      </header>
 
-        <div class="intro__cta">
-          <button class="btn btn--ivory" type="button" data-action="start">테스트 시작하기</button>
-          <p class="intro__time">약 2~3분 소요</p>
+      <div class="intro-body">
+        <p class="intro-body__lead">당신의 마음속에는<br>어떤 꽃이 자라고 있을까요?</p>
+        <div class="intro-body__cta">
+          <button class="btn btn--primary" type="button" data-action="start">테스트 시작하기</button>
+          <p class="intro-body__time">약 2~3분 소요</p>
         </div>
       </div>
     </section>
 
     <!-- 2. 문항 -->
     <section class="screen screen--question" data-screen="question" hidden aria-labelledby="question-text">
-      <header class="topbar">
-        <button class="topbar__back" type="button" data-action="back" aria-label="이전 문항으로">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="topbar__count" aria-live="polite"><span data-ref="qCurrent">01</span><span class="topbar__sep">/</span><span data-ref="qTotal">18</span></p>
-        <span class="topbar__spacer" aria-hidden="true"></span>
-      </header>
-      <div class="progress" aria-hidden="true"><span class="progress__bar" data-ref="progressBar"></span></div>
+      <div class="flow" data-ref="questionBody">
+        <header class="top top--question scallop">
+          <div class="bar">
+            <button class="bar__back" type="button" data-action="back" aria-label="이전으로">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <img class="bar__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
+            <p class="bar__count" aria-live="polite"><span class="sr-only">질문 </span><b data-ref="qCurrent">01</b><span class="bar__of">/</span><span data-ref="qTotal">18</span></p>
+          </div>
+          <div class="progress" aria-hidden="true"><span class="progress__fill" data-ref="progressBar"></span></div>
+          <h2 class="top__question swap" id="question-text" data-ref="questionText" tabindex="-1"></h2>
+        </header>
 
-      <div class="question" data-ref="questionBody">
-        <h2 class="question__text" id="question-text" data-ref="questionText" tabindex="-1"></h2>
-        <div class="answers" role="radiogroup" aria-labelledby="question-text" data-ref="answers"></div>
+        <div class="body">
+          <div class="options swap" role="radiogroup" aria-labelledby="question-text" data-ref="answers"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 3. 키워드 -->
+    <!-- 3. 키워드 (9개씩 3번) -->
     <section class="screen screen--keywords" data-screen="keywords" hidden aria-labelledby="keywords-title">
-      <header class="topbar">
-        <button class="topbar__back" type="button" data-action="back" aria-label="이전 문항으로">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="topbar__count topbar__count--label">마지막 단계</p>
-        <span class="topbar__spacer" aria-hidden="true"></span>
-      </header>
-      <div class="progress" aria-hidden="true"><span class="progress__bar is-full"></span></div>
+      <div class="flow" data-ref="keywordBody">
+        <header class="top top--keywords scallop">
+          <div class="bar">
+            <button class="bar__back" type="button" data-action="back" aria-label="이전으로">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <img class="bar__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
+            <p class="bar__count" aria-live="polite"><span class="sr-only">키워드 </span><b data-ref="roundCurrent">1</b><span class="bar__of">/</span><span data-ref="roundTotal">3</span></p>
+          </div>
+          <div class="segments" data-ref="roundSegments" aria-hidden="true"></div>
+          <h2 class="top__title" id="keywords-title" tabindex="-1">나를 가장 잘 표현하는 단어는?</h2>
+          <p class="top__sub">평소의 나와 가장 가까운 단어를<br>9개 중 하나씩, 세 번 골라주세요.</p>
+        </header>
 
-      <div class="keywords">
-        <h2 class="keywords__title" id="keywords-title" tabindex="-1">나를 가장 잘 표현하는 단어는?</h2>
-        <p class="keywords__sub">평소의 나와 가장 가깝다고 느껴지는<br>키워드 3개를 골라주세요.</p>
-        <div class="chips" role="group" aria-labelledby="keywords-title" data-ref="chips"></div>
-      </div>
-
-      <div class="dock">
-        <p class="dock__count" data-ref="keywordCount" aria-live="polite"><b>0</b> / 3</p>
-        <button class="btn btn--forest" type="button" data-action="submit-keywords" disabled>결과 보기</button>
+        <div class="body">
+          <div class="tiles swap" role="radiogroup" aria-labelledby="keywords-title" data-ref="tiles"></div>
+          <div class="picked">
+            <p class="picked__label">고른 키워드</p>
+            <div class="picked__slots" data-ref="pickedSlots"></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 3-1. 동점일 때만 나오는 추가 질문 -->
     <section class="screen screen--tiebreak" data-screen="tiebreak" hidden aria-labelledby="tiebreak-title">
-      <header class="topbar">
-        <button class="topbar__back" type="button" data-action="back" aria-label="키워드 선택으로">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="topbar__count topbar__count--label" data-ref="tiebreakEyebrow"></p>
-        <span class="topbar__spacer" aria-hidden="true"></span>
+      <header class="top top--tiebreak scallop">
+        <div class="bar">
+          <button class="bar__back" type="button" data-action="back" aria-label="이전으로">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <img class="bar__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
+          <span class="bar__count" aria-hidden="true"></span>
+        </div>
+        <p class="top__eyebrow" data-ref="tiebreakEyebrow"></p>
+        <h2 class="top__title" id="tiebreak-title" data-ref="tiebreakTitle" tabindex="-1"></h2>
       </header>
-      <div class="progress" aria-hidden="true"><span class="progress__bar is-full"></span></div>
 
-      <div class="question">
-        <h2 class="question__text" id="tiebreak-title" data-ref="tiebreakTitle" tabindex="-1"></h2>
-        <div class="answers answers--sentences" role="radiogroup" aria-labelledby="tiebreak-title" data-ref="tiebreakOptions"></div>
+      <div class="body">
+        <div class="options options--sentences" role="radiogroup" aria-labelledby="tiebreak-title" data-ref="tiebreakOptions"></div>
       </div>
     </section>
 
     <!-- 4. 결과 분석 -->
     <section class="screen screen--loading" data-screen="loading" hidden aria-live="polite">
       <div class="loading">
-        <div class="loading__sprig" data-sprig="loading"></div>
+        <div class="arch arch--loading">
+          <div class="arch__window loading__sprig" data-sprig="loading"></div>
+        </div>
         <p class="loading__text">당신의 마음을 닮은 식물을<br>찾고 있어요.</p>
       </div>
     </section>
 
     <!-- 5. 결과 -->
     <section class="screen screen--result" data-screen="result" hidden aria-labelledby="result-title">
-      <article class="postcard" data-ref="postcard">
-        <img class="postcard__logo" src="/assets/brand/about-logo.svg" alt="ABout" width="276" height="69">
-        <p class="postcard__eyebrow">당신의 마음을 닮은 식물은</p>
-        <figure class="postcard__plant">
-          <img data-ref="resultImage" alt="" width="1200" height="1600" decoding="async">
+      <header class="result-top scallop">
+        <img class="result-top__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
+        <p class="result-top__eyebrow">당신의 마음을 닮은 식물은</p>
+        <figure class="arch arch--result">
+          <div class="arch__window"><img data-ref="resultImage" alt="" width="1200" height="1600" decoding="async"></div>
         </figure>
-        <p class="postcard__latin" data-ref="resultLatin"></p>
-        <h1 class="postcard__title" id="result-title" data-ref="resultTitle" tabindex="-1"></h1>
-        <ul class="postcard__keywords" data-ref="resultKeywords" aria-label="대표 키워드"></ul>
-        <p class="postcard__quote" data-ref="resultQuote"></p>
-      </article>
+      </header>
+
+      <div class="result-head">
+        <p class="result-head__latin" data-ref="resultLatin"></p>
+        <h1 class="result-head__title" id="result-title" data-ref="resultTitle" tabindex="-1"></h1>
+        <ul class="result-head__keywords" data-ref="resultKeywords" aria-label="대표 키워드"></ul>
+        <p class="result-head__quote" data-ref="resultQuote"></p>
+      </div>
 
       <div class="report" data-ref="report"></div>
 
+      <section class="ranks reveal" data-ref="ranks" aria-labelledby="ranks-title"></section>
+
       <div class="actions">
-        <button class="btn btn--forest" type="button" data-action="save-image">결과 이미지 저장하기</button>
-        <button class="btn btn--line" type="button" data-action="share">공유하기</button>
+        <button class="btn btn--primary" type="button" data-action="save-image">결과 이미지 저장하기</button>
+        <button class="btn btn--lime" type="button" data-action="share">공유하기</button>
         <button class="btn btn--text" type="button" data-action="restart">다시 테스트하기</button>
       </div>
 
@@ -156,7 +167,7 @@
       <p class="sheet__title" id="sheet-title">이미지를 길게 눌러 저장해 주세요</p>
       <img class="sheet__image" data-ref="sheetImage" alt="결과 이미지">
       <div class="sheet__actions">
-        <a class="btn btn--line" data-ref="sheetDownload" download>파일로 내려받기</a>
+        <a class="btn btn--lime" data-ref="sheetDownload" download>파일로 내려받기</a>
         <button class="btn btn--text" type="button" data-action="close-sheet">닫기</button>
       </div>
     </div>

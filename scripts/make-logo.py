@@ -1,58 +1,69 @@
 """
-ABout 임시 워드마크 생성 스크립트
+ABout 로고 벡터화
 
-실제 로고 파일을 받으면 assets/brand/about-logo.svg, about-logo-ivory.svg 를
-같은 이름으로 교체하면 됩니다. (화면과 저장 이미지 모두 이 파일을 사용합니다)
+assets/brand/source/about-logo-source.png (짙은 녹색 바탕의 아이보리 손글씨 로고)를
+윤곽선으로 따서(potrace) 어떤 크기에서도 선명한 SVG 두 가지로 만듭니다.
 
-글자를 패스(outline)로 변환해 두기 때문에 기기 글꼴과 상관없이 똑같이 보입니다.
+- assets/brand/about-logo.svg        짙은 녹색 (밝은 바탕용)
+- assets/brand/about-logo-ivory.svg  아이보리 (어두운 바탕용)
+
+준비: pip install potracer numpy pillow
 사용법: python3 scripts/make-logo.py
 """
 from pathlib import Path
 
-from fontTools.pens.boundsPen import BoundsPen
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
+import numpy as np
+import potrace
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = ROOT / 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2'
+SRC = ROOT / 'assets/brand/source/about-logo-source.png'
 OUT = ROOT / 'assets/brand'
-
-TEXT = 'ABout'
-TRACKING = 0.035  # em
 COLORS = {'about-logo.svg': '#19231B', 'about-logo-ivory.svg': '#F8F5EC'}
+SCALE = 3  # 확대 후 추적하면 곡선이 더 매끄러워집니다
 
 
-def build():
-    font = TTFont(FONT)
-    upm = font['head'].unitsPerEm
-    cmap = font.getBestCmap()
-    gs = font.getGlyphSet()
-    hmtx = font['hmtx']
+def trace():
+    gray = Image.open(SRC).convert('L')
+    big = gray.resize((gray.width * SCALE, gray.height * SCALE), Image.LANCZOS).filter(ImageFilter.GaussianBlur(SCALE * 0.9))
+    ink = np.array(big) > 128  # 밝은 글씨 = 채울 부분
+    bitmap = potrace.Bitmap(~ink)  # potracer 는 False 칸을 채우므로 반전
+    path = bitmap.trace(turdsize=40, turnpolicy=potrace.POTRACE_TURNPOLICY_MINORITY, alphamax=1.0, opticurve=True, opttolerance=0.3)
 
-    pen = SVGPathPen(gs)
-    bounds = BoundsPen(gs)
-    x = 0
-    for ch in TEXT:
-        name = cmap[ord(ch)]
-        # y축 반전 (폰트 좌표 → SVG 좌표)
-        gs[name].draw(TransformPen(pen, (1, 0, 0, -1, x, 0)))
-        gs[name].draw(TransformPen(bounds, (1, 0, 0, -1, x, 0)))
-        x += hmtx[name][0] + TRACKING * upm
-    xmin, ymin, xmax, ymax = bounds.bounds
-    pad = upm * 0.02
-    vb = (xmin - pad, ymin - pad, (xmax - xmin) + 2 * pad, (ymax - ymin) + 2 * pad)
-    d = pen.getCommands()
-    OUT.mkdir(parents=True, exist_ok=True)
+    parts = []
+    xs, ys = [], []
+    for curve in path:
+        sx, sy = curve.start_point.x, curve.start_point.y
+        d = [f'M{sx:.1f} {sy:.1f}']
+        xs.append(sx); ys.append(sy)
+        for seg in curve.segments:
+            if seg.is_corner:
+                d.append(f'L{seg.c.x:.1f} {seg.c.y:.1f}L{seg.end_point.x:.1f} {seg.end_point.y:.1f}')
+                xs += [seg.c.x, seg.end_point.x]; ys += [seg.c.y, seg.end_point.y]
+            else:
+                d.append(f'C{seg.c1.x:.1f} {seg.c1.y:.1f} {seg.c2.x:.1f} {seg.c2.y:.1f} {seg.end_point.x:.1f} {seg.end_point.y:.1f}')
+                xs += [seg.end_point.x]; ys += [seg.end_point.y]
+        d.append('Z')
+        parts.append(''.join(d))
+    pad = 12 * SCALE
+    x0, y0 = min(xs) - pad, min(ys) - pad
+    w, h = max(xs) - min(xs) + 2 * pad, max(ys) - min(ys) + 2 * pad
+    return ''.join(parts), (x0, y0, w, h)
+
+
+def main():
+    d, (x0, y0, w, h) = trace()
+    width = 300
+    height = width * h / w
     for filename, color in COLORS.items():
         svg = (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb[0]:.1f} {vb[1]:.1f} {vb[2]:.1f} {vb[3]:.1f}" '
-            f'width="{vb[2] / upm * 100:.1f}" height="{vb[3] / upm * 100:.1f}" role="img" aria-label="ABout">'
-            f'<title>ABout</title><path fill="{color}" d="{d}"/></svg>\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" '
+            f'width="{width}" height="{height:.0f}" role="img" aria-label="ABout"><title>ABout</title>'
+            f'<path fill="{color}" fill-rule="evenodd" d="{d}"/></svg>\n'
         )
         (OUT / filename).write_text(svg)
-        print('wrote', OUT / filename, f'{vb[2] / vb[3]:.3f}:1')
+        print('wrote', OUT / filename, f'{len(svg) / 1024:.0f} KB, {w / h:.2f}:1')
 
 
 if __name__ == '__main__':
-    build()
+    main()

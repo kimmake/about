@@ -23,17 +23,16 @@ BASE = ''.join(chr(c) for c in range(0x20, 0x7F)) + '“”‘’…·—–、�
 
 KOREAN_FONTS = {
     'MaruBuri-Regular': NM / '@kfonts/maruburi/MaruBuri-Regular.woff2',
-    'MaruBuri-SemiBold': NM / '@kfonts/maruburi/MaruBuri-SemiBold.woff2',
+    'MaruBuri-Bold': NM / '@kfonts/maruburi/MaruBuri-Bold.woff2',
     'Pretendard-Regular': NM / 'pretendard/dist/web/static/woff2/Pretendard-Regular.woff2',
     'Pretendard-Medium': NM / 'pretendard/dist/web/static/woff2/Pretendard-Medium.woff2',
     'Pretendard-SemiBold': NM / 'pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2',
+    'Pretendard-Bold': NM / 'pretendard/dist/web/static/woff2/Pretendard-Bold.woff2',
 }
 
-# Cormorant Garamond 는 이미 라틴 서브셋이라 그대로 복사합니다.
+# Cormorant Garamond(학명 표기용 이탤릭)는 이미 라틴 서브셋이라 그대로 복사합니다.
 LATIN_FONTS = {
-    'CormorantGaramond-Regular': NM / '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2',
     'CormorantGaramond-Italic': NM / '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2',
-    'CormorantGaramond-Medium': NM / '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2',
 }
 
 

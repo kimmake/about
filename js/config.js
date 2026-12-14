@@ -15,7 +15,7 @@ export const ANSWER_OPTIONS = [
 /** 키워드 1개당 가산점 (일반 문항은 문항당 최대 4점) */
 export const KEYWORD_WEIGHT = 5;
 
-/** 선택해야 하는 키워드 개수 */
+/** 선택해야 하는 키워드 개수 = 키워드 화면 수 (9개 중 1개씩 고름) */
 export const KEYWORD_PICK_COUNT = 3;
 
 /** 결과 확인 전 로딩 시간 (ms) */

@@ -1,5 +1,5 @@
 {
-  "name": "about-plant-test",
+  "name": "about-flower-test",
   "private": true,
   "type": "module",
   "description": "ABout 청년 카운슬링 레이블 — 에니어그램 식물 성향 테스트 (정적 사이트)",
@@ -8,9 +8,9 @@
     "test": "node --test tests/scoring.test.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "plants": "node scripts/plants/render.mjs",
+    "thumbs": "python3 scripts/make-thumbs.py",
     "fonts": "python3 scripts/subset-fonts.py",
     "logo": "python3 scripts/make-logo.py",
-    "texture": "python3 scripts/make-texture.py",
     "brand": "node scripts/make-brand.mjs",
     "qr": "python3 scripts/make-qr.py"
   },
