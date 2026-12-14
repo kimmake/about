@@ -1,0 +1,578 @@
+/* =========================================================
+   about — 디자인 토큰
+   색·모서리·그림자는 여기서만 바꾸면 전체에 반영됩니다.
+   ========================================================= */
+:root {
+  /* 바탕 */
+  --bg: #ffffff;
+  --surface: #f1f3f6;        /* 큰 회색 패널 */
+  --surface-soft: #f7f8fa;   /* 아주 옅은 바탕 */
+  --line: #e3e6eb;
+
+  /* 글자 */
+  --ink: #2b3140;
+  --text: #5b6472;           /* 본문 (흰 바탕 대비 6:1) */
+
+  /* 포인트: 블루 하나 + 옅은 단계 */
+  --blue: #4f72c4;           /* 제목·버튼 글자 (흰 바탕 대비 4.6:1) */
+  --blue-deep: #3d5ca8;
+  --blue-mid: #a9bce8;
+  --blue-soft: #e5ecfa;
+  --blue-tint: #f2f6fd;
+
+  /* 보조 포인트: 아주 조금만 */
+  --warm: #f2c94c;
+  --warm-soft: #fbf3dc;
+
+  /* 모서리 */
+  --r-xl: 48px;
+  --r-lg: 32px;
+  --r-md: 22px;
+  --r-sm: 14px;
+
+  /* 그림자 */
+  --shadow: 0 12px 32px rgba(43, 49, 64, 0.07);
+  --shadow-sm: 0 4px 14px rgba(43, 49, 64, 0.06);
+
+  /* 서체 */
+  --font-display: "Montserrat", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-serif: "Gowun Batang", "Nanum Myeongjo", serif;
+
+  /* 레이아웃 */
+  --container: 1160px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-space: clamp(88px, 12vw, 160px);
+}
+
+/* ---------- 기본 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, dl, dd, blockquote, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 10;
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-size: 0.875rem;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 16px; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section-space) 0; }
+
+/* ---------- 공통 타이포 ---------- */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+}
+.section-sub {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--blue);
+}
+.body-text {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 30px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--blue);
+  font-family: var(--font-display); font-weight: 500;
+  font-size: 0.8rem; letter-spacing: 0.12em;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn--sm { min-height: 42px; padding: 0 24px; }
+.btn--solid { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn--solid:hover { background: var(--blue-deep); }
+
+/* ---------- 칩 ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 6px 16px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem; font-weight: 400; color: var(--text);
+}
+
+/* ---------- 아이콘 ---------- */
+.icon {
+  width: 40%; max-width: 56px; aspect-ratio: 1;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.icon--lg { max-width: 88px; stroke-width: 1.2; }
+
+/* ---------- 이미지 자리 ----------
+   실제 사진은 .media 안에 <img>를 넣으면 꽉 차게 잘립니다. */
+.media {
+  position: relative; overflow: hidden;
+  display: grid; place-items: center;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--blue-mid);
+}
+.media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media--blue { background: linear-gradient(160deg, var(--blue-tint), var(--blue-soft)); }
+.media--warm { background: linear-gradient(160deg, #fffaf0, var(--warm-soft)); color: #e0b43a; }
+.media--grey { background: linear-gradient(160deg, var(--surface-soft), var(--surface)); color: #b6bdc9; }
+
+/* =========================================================
+   1. 헤더 + 히어로
+   ========================================================= */
+.hero-wrap {
+  background: linear-gradient(180deg, var(--surface-soft) 0%, #eef1f5 100%);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  overflow: hidden;
+}
+
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding-block: 28px;
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 500;
+  font-size: 1rem; letter-spacing: 0.16em; color: var(--blue);
+}
+.logo-mark {
+  width: 14px; height: 14px;
+  border-radius: 50% 50% 50% 2px;
+  background: var(--blue);
+}
+.nav { display: flex; gap: clamp(16px, 3vw, 36px); }
+.nav a {
+  position: relative; padding-block: 6px;
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.14em; color: var(--blue);
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
+}
+.nav a:hover::after { transform: scaleX(1); }
+
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1.1fr; align-items: center;
+  gap: 40px; min-height: min(620px, 78vh);
+  padding-block: 24px 8px;
+}
+.hero-slide[hidden] { display: none; }
+.eyebrow {
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--blue);
+}
+.hero-title {
+  margin-top: 18px;
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(2.8rem, 6.4vw, 4.9rem); line-height: 1.2;
+  letter-spacing: 0.16em; color: var(--blue);
+}
+.hero-sub { margin-top: 22px; margin-bottom: 36px; font-size: 1rem; }
+
+/* 히어로 오브제: 레퍼런스 1의 받침대 구성을 도형으로 재해석 */
+.hero-visual { position: relative; width: 100%; aspect-ratio: 1 / 0.82; }
+.shape { position: absolute; display: block; }
+.shape--ring {
+  width: 62%; aspect-ratio: 1; left: 22%; top: 2%;
+  border: 1px solid var(--blue-mid); border-radius: 50%; opacity: 0.6;
+}
+.shape--slab {
+  left: 10%; right: 6%; bottom: 14%; height: 15%;
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 24px 40px rgba(43, 49, 64, 0.08);
+}
+.shape--cube {
+  right: 14%; bottom: 29%; width: 30%; height: 28%;
+  background: linear-gradient(180deg, #ffffff, #f6f7f9);
+  border-radius: 10px;
+  box-shadow: 0 18px 30px rgba(43, 49, 64, 0.07);
+}
+.shape--board {
+  left: 2%; bottom: 7%; width: 30%; height: 9%;
+  background: #fff; border-radius: 8px;
+  transform: rotate(-7deg);
+  box-shadow: 0 14px 24px rgba(43, 49, 64, 0.07);
+}
+.shape--orb {
+  right: 16.5%; bottom: 57%; width: 25%; aspect-ratio: 1;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9) 0 10%, transparent 11%),
+    linear-gradient(160deg, var(--blue-soft), var(--blue-mid));
+  color: #fff;
+  box-shadow: 0 16px 28px rgba(79, 114, 196, 0.18);
+}
+.shape--orb .icon { width: 52%; stroke-width: 2; }
+.shape--pear {
+  left: 24%; bottom: 29%; width: 11%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbe7a1, var(--warm));
+  box-shadow: 0 10px 18px rgba(242, 201, 76, 0.3);
+}
+.shape--dot {
+  left: 38%; bottom: 29%; width: 5%; aspect-ratio: 1;
+  border-radius: 50%; background: var(--blue-soft);
+}
+
+.dots { display: flex; justify-content: center; gap: 4px; padding-block: 8px 32px; }
+.dot {
+  width: 24px; height: 24px; padding: 0;
+  border: 0; background: none;
+  display: grid; place-items: center;
+}
+.dot::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--blue-mid); transition: background-color 0.2s, transform 0.2s;
+}
+.dot.is-active::before { background: var(--blue); transform: scale(1.15); }
+
+/* =========================================================
+   2. 소개 — 텍스트 카드가 사진 위로 살짝 겹치는 구성
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 0.62fr;
+  gap: 20px;
+  align-items: stretch;
+}
+.about-card {
+  position: relative; z-index: 1;
+  align-self: center;
+  margin-right: -96px;
+  padding: clamp(32px, 4vw, 52px);
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+}
+.about-card .body-text { margin-block: 28px 32px; }
+.about-portrait { min-height: 480px; border-radius: var(--r-lg); }
+.about-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 16px; }
+.about-stack .media { min-height: 140px; }
+
+/* =========================================================
+   3. 하는 일 — 세리프 문장 + 얇은 선으로 나눈 목록
+   ========================================================= */
+.practice-inner { max-width: calc(880px + var(--gutter) * 2); }
+.practice-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  margin-bottom: 48px;
+}
+.statement {
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.45;
+  color: var(--blue); letter-spacing: -0.01em;
+}
+.statement em { font-style: normal; border-bottom: 2px solid var(--warm); }
+.practice-illust {
+  flex: none; width: clamp(72px, 10vw, 112px); height: auto;
+  fill: none; stroke: var(--blue); stroke-width: 1.2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.practice-list { border-top: 1px solid var(--blue-mid); }
+.practice-list li {
+  display: grid; grid-template-columns: minmax(140px, 0.9fr) 1.4fr;
+  align-items: baseline; gap: 24px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--blue-mid);
+}
+.practice-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2;
+  color: var(--blue);
+}
+.practice-desc { font-size: 0.95rem; }
+
+/* =========================================================
+   4. 작업 — 왼쪽 목록 + 오른쪽 끝까지 이어지는 회색 패널
+   ========================================================= */
+.works-layout {
+  --edge: max(var(--gutter), calc((100% - var(--container)) / 2));
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: clamp(32px, 4vw, 56px);
+  padding-left: var(--edge);
+}
+.work-list { display: grid; gap: 14px; margin-top: 40px; }
+.work-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; padding: 14px 14px 14px 32px;
+  border: 1px solid transparent; border-radius: var(--r-md);
+  background: transparent; text-align: left;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.work-item:hover { background: var(--surface-soft); }
+.work-item.is-active { background: var(--blue-soft); border-color: var(--blue-mid); }
+.work-item-name {
+  font-family: var(--font-display); font-size: 0.82rem; font-weight: 500;
+  line-height: 1.7; letter-spacing: 0.12em; color: var(--ink);
+}
+.work-item-thumb {
+  flex: none; width: 96px; aspect-ratio: 1;
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-sm);
+}
+.work-item-thumb .icon { width: 46%; }
+
+.works-panel {
+  padding: clamp(28px, 4vw, 56px) var(--edge) clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  background: var(--surface);
+  border-radius: var(--r-xl) 0 0 var(--r-xl);
+}
+.work[hidden] { display: none; }
+.work-main {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 3.5vw, 48px); align-items: center;
+}
+.media--stage {
+  aspect-ratio: 1 / 0.92;
+  border: 6px solid #fff; border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--blue-soft) 0 58%, var(--blue-tint) 58% 100%);
+  box-shadow: var(--shadow);
+}
+.media--stage-warm { background: linear-gradient(180deg, var(--warm-soft) 0 58%, #fffaf0 58% 100%); color: #e0b43a; }
+.media--stage-grey { background: linear-gradient(180deg, #e9ecf1 0 58%, var(--surface-soft) 58% 100%); color: #b6bdc9; }
+
+.work-title {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: 0.12em;
+  color: var(--blue);
+}
+.work-meta {
+  margin-block: 10px 18px;
+  font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.1em;
+  color: var(--ink);
+}
+.work-info .chips { margin-block: 20px 28px; }
+
+.work-notes {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin-top: 32px; padding: 24px 28px;
+  background: #fff; border-radius: var(--r-md);
+}
+.work-notes > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.work-notes dt {
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; color: var(--blue);
+}
+.work-notes dd { margin-top: 4px; font-size: 0.9rem; }
+
+.work-nav { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.arrow {
+  width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: #fff; color: var(--blue);
+  transition: background-color 0.2s, color 0.2s;
+}
+.arrow:hover { background: var(--blue); color: #fff; }
+.arrow .icon { width: 18px; stroke-width: 2; }
+.work-count {
+  font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.14em; color: var(--ink);
+}
+
+/* =========================================================
+   5. 요즘 — 회색 패널 목록 + 흰 카드
+   ========================================================= */
+.moments-grid {
+  display: grid; grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+}
+.moments-side {
+  padding: clamp(32px, 4vw, 56px);
+  padding-right: calc(clamp(32px, 4vw, 56px) + 64px);
+  background: var(--surface);
+  border-radius: var(--r-xl);
+}
+.now-list { display: grid; gap: 14px; margin-top: 36px; }
+.now-item {
+  display: flex; align-items: center; gap: 18px;
+  padding: 12px 12px 12px 22px;
+  background: #fff; border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.now-dots { display: grid; gap: 5px; }
+.now-dots i { display: block; width: 12px; height: 12px; border-radius: 50%; }
+.c-blue { background: var(--blue); }
+.c-warm { background: var(--warm); }
+.c-soft { background: var(--blue-mid); }
+.now-text { flex: 1; display: grid; line-height: 1.5; }
+.now-text strong { font-weight: 500; font-size: 0.92rem; color: var(--ink); }
+.now-text span { font-size: 0.82rem; }
+.now-thumb { flex: none; width: 56px; height: 56px; border-radius: 50%; }
+.now-thumb .icon { width: 50%; }
+
+.moments-card {
+  position: relative;
+  margin-left: -64px; margin-top: 56px;
+  padding: clamp(32px, 4vw, 52px);
+  background: #fff;
+  border: 1px solid var(--line); border-radius: var(--r-xl);
+  box-shadow: var(--shadow);
+}
+.quote-mark {
+  display: block; height: 0.62em;
+  font-family: var(--font-serif); font-size: 6.5rem; line-height: 1;
+  color: var(--blue);
+}
+.quote p {
+  margin-top: 20px;
+  font-family: var(--font-serif); font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.6;
+  color: var(--ink);
+}
+.quote footer { margin-top: 12px; font-size: 0.88rem; }
+.moments-card > .chips { margin-top: 24px; }
+
+.gallery {
+  margin-top: 36px; padding: 24px;
+  background: var(--surface); border-radius: var(--r-lg);
+}
+.gallery-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.gallery-head h3 {
+  font-family: var(--font-display); font-weight: 500; font-size: 0.9rem;
+  letter-spacing: 0.14em; color: var(--blue);
+}
+.gallery-head span { font-size: 0.8rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.gallery-grid li { display: grid; gap: 8px; text-align: center; font-size: 0.78rem; }
+.gallery-grid .media { aspect-ratio: 1; border-radius: var(--r-sm); }
+
+/* =========================================================
+   6. 연락 / 푸터
+   ========================================================= */
+.site-footer { padding-block: var(--section-space) 40px; }
+.contact-head {
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: end; gap: clamp(24px, 5vw, 80px);
+  padding-bottom: 56px; border-bottom: 1px solid var(--blue-mid);
+}
+.contact-lead {
+  font-family: var(--font-serif); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.6;
+  color: var(--ink);
+}
+.footer-cols {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  padding-block: 40px 72px;
+}
+.footer-cols h3 {
+  margin-bottom: 8px;
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.16em; color: var(--blue);
+}
+.footer-cols p, .footer-cols li { font-size: 0.92rem; }
+.footer-cols a { border-bottom: 1px solid var(--line); transition: border-color 0.2s, color 0.2s; }
+.footer-cols a:hover { color: var(--blue); border-color: var(--blue); }
+.footer-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.logo--lg { font-size: clamp(2.4rem, 7vw, 5rem); letter-spacing: 0.14em; gap: 0.2em; line-height: 1; }
+.logo--lg .logo-mark { width: 0.32em; height: 0.32em; }
+.footer-bottom small { font-size: 0.8rem; }
+
+/* =========================================================
+   스크롤 등장 (JS가 켜졌고, 움직임 줄이기 설정이 없을 때만)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   반응형
+   ========================================================= */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-portrait { order: 1; min-height: 420px; }
+  .about-card { order: 2; max-width: 640px; margin: -120px 24px 0; }
+  .about-stack { order: 3; grid-template-columns: repeat(3, 1fr); grid-template-rows: none; }
+  .about-stack .media { min-height: 0; aspect-ratio: 4 / 3; }
+
+  .works-layout { grid-template-columns: 1fr; padding-left: 0; }
+  .works-side { padding-inline: var(--gutter); }
+  .work-list { grid-template-columns: repeat(2, 1fr); }
+  .works-panel { margin-left: var(--gutter); }
+
+  .moments-grid { grid-template-columns: 1fr; }
+  .moments-side { padding-right: clamp(32px, 4vw, 56px); padding-bottom: 120px; }
+  .moments-card { margin: -88px 20px 0; }
+}
+
+@media (max-width: 720px) {
+  :root { --r-xl: 32px; --r-lg: 24px; }
+
+  .header-inner { flex-wrap: wrap; padding-block: 20px; }
+  .header-inner nav { width: 100%; }
+  .nav { justify-content: space-between; }
+
+  .hero-inner { grid-template-columns: 1fr; gap: 8px; min-height: 0; padding-top: 16px; }
+  .hero-visual { order: -1; width: 92%; margin-inline: auto; }
+  .hero-sub { margin-bottom: 28px; }
+
+  .about-portrait { min-height: 360px; }
+  .about-card { margin: -96px 16px 0; }
+  .about-stack { gap: 10px; }
+  .about-stack .media { aspect-ratio: 1; }
+
+  .practice-head { align-items: flex-start; }
+  .practice-list li { grid-template-columns: 1fr; gap: 4px; }
+
+  .work-list { gap: 10px; margin-top: 28px; }
+  .work-item { padding: 10px 10px 10px 18px; }
+  .work-item-name { font-size: 0.75rem; letter-spacing: 0.08em; }
+  .work-item-thumb { width: 56px; }
+  .work-main { grid-template-columns: 1fr; }
+  .work-notes { grid-template-columns: 1fr; gap: 12px; }
+  .work-notes > div + div { padding-left: 0; padding-top: 12px; border-left: 0; border-top: 1px solid var(--line); }
+
+  .moments-card { margin-inline: 12px; }
+  .gallery { padding: 16px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .contact-head { grid-template-columns: 1fr; align-items: start; }
+  .contact-head .btn { justify-self: start; }
+  .footer-cols { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
