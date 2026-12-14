@@ -23,7 +23,6 @@
 
   <link rel="preload" href="/assets/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/MaruBuri-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/plants/thumb/01-lily.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
   <script type="module" src="/js/app.js"></script>
@@ -33,13 +32,19 @@
 
     <!-- 1. 메인 -->
     <section class="screen screen--intro" data-screen="intro" aria-labelledby="intro-title">
-      <header class="intro-top scallop">
-        <img class="intro-top__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
-        <p class="intro-top__label">청년 카운슬링 레이블</p>
-        <h1 class="intro-top__title" id="intro-title" tabindex="-1">나는 어떤 꽃일까요?</h1>
-        <div class="arch arch--intro" aria-hidden="true">
-          <div class="arch__window flowers" data-ref="introFlowers"></div>
+      <header class="intro-hero">
+        <div class="intro-hero__brand">
+          <img class="intro-hero__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
+          <p class="intro-hero__label">청년 카운슬링 레이블</p>
         </div>
+        <h1 class="intro-hero__title" id="intro-title" tabindex="-1">나는 어떤 <em>꽃</em>일까요?</h1>
+        <div class="window" aria-hidden="true">
+          <div class="window__inside" data-ref="introShadows"></div>
+          <span class="window__door window__door--l"></span>
+          <span class="window__door window__door--r"></span>
+          <span class="window__sill"></span>
+        </div>
+        <div class="wind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </header>
 
       <div class="intro-body">

@@ -102,16 +102,18 @@ SVG의 `width`·`height` 속성을 꼭 남겨 주세요. 저장 이미지를 그
 
 - 색: 깊은 초록 `#133D28`, 피스타치오 `#C1D76F`, 크림 `#F4F1DE` (`css/style.css` 의 `:root`)
 - 화면 위쪽은 초록 블록(끝선은 물결 모양), 아래는 크림 바탕. 꽃 그림은 아치 모양 창 안에 둡니다.
+- 첫 화면: 닫힌 창문이 바람에 덜컹이다 양쪽으로 열리고, 안에 어떤 꽃인지 모를 그림자가 비칩니다. 그림자는 9가지 꽃 모양으로 천천히 바뀌고, 결과 화면에서 같은 아치 창에 색이 있는 꽃으로 나타납니다. 움직임 줄이기 설정에서는 처음부터 열린 창으로 보입니다.
 - 글꼴: 제목·문항은 마루 부리 Bold, 본문은 Pretendard, 학명·진행 숫자는 Cormorant Garamond Italic
 
 ## 일러스트
 
-`scripts/plants/` 의 스크립트가 꽃잎·줄기·잎 형태를 SVG로 그리고 수채 필터를 입혀 WebP로 저장합니다. 첫 화면 슬라이드와 순위 목록에는 600px 축소본(`assets/plants/thumb/`)을 씁니다.
+`scripts/plants/` 의 스크립트가 꽃잎·줄기·잎 형태를 SVG로 그리고 수채 필터를 입혀 WebP로 저장합니다. 순위 목록에는 600px 축소본(`assets/plants/thumb/`)을, 첫 화면 창문에는 윤곽만 짙은 초록으로 칠한 그림자(`assets/plants/shadow/`)를 씁니다.
 
 ```bash
 npm run plants            # 9종 모두
 npm run plants lily daisy # 일부만
 npm run thumbs            # 축소본 다시 만들기
+python3 scripts/make-silhouettes.py   # 첫 화면 꽃 그림자 다시 만들기
 ```
 
 ## 테스트

@@ -44,10 +44,10 @@ const ref = (name) => $(`[data-ref="${name}"]`);
 const screens = [...document.querySelectorAll('.screen')];
 
 const el = {
-  introFlowers: ref('introFlowers'),
   qCurrent: ref('qCurrent'),
   qTotal: ref('qTotal'),
   progressBar: ref('progressBar'),
+  introShadows: ref('introShadows'),
   questionBody: ref('questionBody'),
   questionText: ref('questionText'),
   answers: ref('answers'),
@@ -99,7 +99,6 @@ function restartAnimation(node, className) {
   node.classList.add(className);
 }
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function isAllAnswered() {
   return state.order.length === TOTAL && state.order.every((q) => Number.isInteger(state.answers[q.id]));
@@ -128,6 +127,7 @@ function invalidateResult() {
    화면 전환 / 히스토리
    ========================================================= */
 function showScreen(name) {
+  if (name !== 'intro') stopShadows();
   for (const screen of screens) {
     const on = screen.dataset.screen === name;
     if (on && screen.hidden) {
@@ -138,8 +138,6 @@ function showScreen(name) {
       screen.classList.remove('is-entering');
     }
   }
-  if (name === 'intro') startSlideshow();
-  else stopSlideshow();
   window.scrollTo(0, 0);
 }
 
@@ -237,52 +235,50 @@ function swapContent(body, fill, done) {
 }
 
 /* =========================================================
-   1. 메인: 꽃 그림이 차례로 피어나는 슬라이드
+   1. 메인
    ========================================================= */
 const thumbOf = (r) => r.image.replace('assets/plants/', 'assets/plants/thumb/');
+const shadowOf = (r) => r.image.replace('assets/plants/', 'assets/plants/shadow/');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-el.introFlowers.innerHTML = Object.values(RESULTS)
-  .map((r, i) => `<img src="/${thumbOf(r)}" alt="" width="600" height="800" decoding="async"${i ? ' loading="lazy"' : ''}${i === 0 ? ' class="is-active"' : ''}>`)
+// 바람에 창문이 열리면, 안에 어떤 꽃인지 모를 그림자가 비칩니다.
+// 그림자는 아홉 가지 꽃 모양으로 천천히 바뀝니다.
+el.introShadows.innerHTML = Object.values(RESULTS)
+  .map((r, i) => `<img src="/${shadowOf(r)}" alt="" width="480" height="640" decoding="async"${i === 0 ? ' class="is-active"' : ''}>`)
   .join('');
-const flowerImages = [...el.introFlowers.children];
-let flowerIndex = 0;
-let slideshowTimer = 0;
+const shadows = [...el.introShadows.children];
+let shadowIndex = 0;
+let shadowTimer = 0;
 
-function nextFlower() {
-  // 아직 내려받지 못한 그림은 건너뜁니다.
-  for (let step = 1; step < flowerImages.length; step++) {
-    const i = (flowerIndex + step) % flowerImages.length;
-    const img = flowerImages[i];
-    if (img.complete && img.naturalWidth > 0) {
-      flowerImages[flowerIndex].classList.remove('is-active');
-      img.classList.add('is-active');
-      flowerIndex = i;
+function nextShadow() {
+  for (let step = 1; step < shadows.length; step++) {
+    const i = (shadowIndex + step) % shadows.length;
+    if (shadows[i].complete && shadows[i].naturalWidth > 0) {
+      shadows[shadowIndex].classList.remove('is-active');
+      shadows[i].classList.add('is-active');
+      shadowIndex = i;
       return;
     }
-    if (img.loading === 'lazy') img.loading = 'eager';
   }
 }
 
-function startSlideshow() {
-  stopSlideshow();
+function startShadows() {
+  stopShadows();
   if (reduceMotion.matches) return;
-  slideshowTimer = setInterval(() => {
-    if (!document.hidden) nextFlower();
-  }, 2600);
+  shadowTimer = setTimeout(function tick() {
+    if (!document.hidden) nextShadow();
+    shadowTimer = setTimeout(tick, 2400);
+  }, 3600);
 }
 
-function stopSlideshow() {
-  clearInterval(slideshowTimer);
-  slideshowTimer = 0;
+function stopShadows() {
+  clearTimeout(shadowTimer);
+  shadowTimer = 0;
 }
-
-// 첫 화면이 다 뜬 뒤 나머지 그림을 미리 받아 둡니다.
-window.addEventListener('load', () => {
-  setTimeout(() => flowerImages.forEach((img) => { img.loading = 'eager'; }), 600);
-});
 
 function renderIntro() {
   showScreen('intro');
+  startShadows();
 }
 
 function startTest() {

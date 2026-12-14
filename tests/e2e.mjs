@@ -231,7 +231,8 @@ await check('문항 18개·유형별 2개·연속 유형 없음 + 첫 화면 문
   assert.equal((await page.textContent('#intro-title')).trim(), INTRO_TITLE);
   assert.match(await page.title(), /나는 어떤 꽃일까요\?/);
   assert.equal((await page.innerText('.intro-body__lead')).replace(/\s+/g, ' ').trim(), '당신의 마음속에는 어떤 꽃이 자라고 있을까요?');
-  assert.equal(await page.locator('.flowers img').count(), 9, '첫 화면 꽃 그림 9개');
+  assert.equal(await page.locator('.window__inside img').count(), 9, '창문 속 꽃 그림자 9개');
+  assert.equal(await page.locator('.window__door').count(), 2, '창문 문 두 짝');
   await start(page);
   const questionScreenText = await page.textContent('[data-screen="question"]');
   assert.ok(!/유형/.test(questionScreenText), '문항 화면에 유형 표기가 없어야 함');
