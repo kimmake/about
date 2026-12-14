@@ -1,0 +1,9 @@
+# 배포에는 정적 파일만 올립니다
+archive/
+scripts/
+tests/
+qr/
+node_modules/
+README.md
+package.json
+package-lock.json

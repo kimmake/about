@@ -1,338 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>about — [이름]</title>
-  <meta name="description" content="[이름]의 소개 페이지입니다.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Montserrat:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>나는 어떤 식물일까요? · ABout</title>
+  <meta name="description" content="당신의 마음속에는 어떤 식물이 자라고 있을까요? 18개의 질문으로 알아보는 나의 성향 이야기">
+  <meta name="theme-color" content="#19231B">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ABout">
+  <meta property="og:title" content="나는 어떤 식물일까요? · ABout">
+  <meta property="og:description" content="당신의 마음속에는 어떤 식물이 자라고 있을까요? 18개의 질문으로 알아보는 나의 성향 이야기">
+  <meta property="og:image" content="/assets/brand/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preload" href="/assets/fonts/MaruBuri-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/MaruBuri-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/app.js"></script>
 </head>
-<body>
-  <!-- 라인 아이콘 모음: <svg class="icon"><use href="#i-이름"/></svg> 로 사용 -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-person" viewBox="0 0 64 64"><circle cx="32" cy="24" r="10"/><path d="M14 52c2-10 9-16 18-16s16 6 18 16"/></symbol>
-      <symbol id="i-cup" viewBox="0 0 64 64"><path d="M16 28h28v8a14 14 0 0 1-28 0z"/><path d="M44 31h4a5 5 0 0 1 0 10h-5"/><path d="M25 14c0 3 3 4 3 7M33 12c0 3 3 4 3 7"/></symbol>
-      <symbol id="i-plant" viewBox="0 0 64 64"><path d="M23 40h18l-2.5 14h-13z"/><path d="M32 40V26"/><path d="M32 31c-8 0-12-6-12-13 8 0 12 6 12 13z"/><path d="M32 27c0-7 4-13 12-13 0 7-4 13-12 13z"/></symbol>
-      <symbol id="i-book" viewBox="0 0 64 64"><path d="M12 18c6-2 14-2 20 2 6-4 14-4 20-2v30c-6-2-14-2-20 2-6-4-14-4-20-2z"/><path d="M32 20v30"/></symbol>
-      <symbol id="i-camera" viewBox="0 0 64 64"><rect x="12" y="22" width="40" height="26" rx="6"/><circle cx="32" cy="35" r="7"/><path d="M25 22l3-5h8l3 5"/></symbol>
-      <symbol id="i-photo" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="6"/><circle cx="24" cy="26" r="4"/><path d="M10 44l14-12 10 8 8-6 12 10"/></symbol>
-      <symbol id="i-music" viewBox="0 0 64 64"><path d="M26 44V18l20-4v26"/><circle cx="21" cy="44" r="5"/><circle cx="41" cy="40" r="5"/></symbol>
-      <symbol id="i-pen" viewBox="0 0 64 64"><path d="M18 46l4-12 20-20 8 8-20 20z"/><path d="M38 18l8 8"/></symbol>
-      <symbol id="i-layout" viewBox="0 0 64 64"><rect x="12" y="12" width="18" height="18" rx="4"/><rect x="34" y="12" width="18" height="18" rx="4"/><rect x="12" y="34" width="40" height="18" rx="4"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 64 64"><path d="M32 54s16-14 16-27a16 16 0 0 0-32 0c0 13 16 27 16 27z"/><circle cx="32" cy="27" r="5"/></symbol>
-      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-    </defs>
-  </svg>
+<body data-theme="forest">
+  <div class="grain" aria-hidden="true"></div>
 
-  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <main class="app" id="app">
 
-  <div class="hero-wrap" id="top">
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="logo" href="#top" aria-label="about 홈으로"><span class="logo-mark" aria-hidden="true"></span>about</a>
-        <nav aria-label="주요 메뉴">
-          <ul class="nav">
-            <li><a href="#about">About</a></li>
-            <li><a href="#works">Works</a></li>
-            <li><a href="#moments">Moments</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <!-- 1. 메인 -->
+    <section class="screen screen--intro" data-screen="intro" aria-labelledby="intro-title">
+      <div class="intro">
+        <header class="intro__brand">
+          <img class="intro__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="276" height="69">
+          <p class="intro__label">청년 카운슬링 레이블</p>
+        </header>
 
-    <!-- 1. 히어로 -->
-    <section class="hero" aria-label="인사">
-      <div class="container hero-inner">
-        <div class="hero-copy" aria-live="polite">
-          <div class="hero-slide" data-slide>
-            <p class="eyebrow">Hello, there</p>
-            <h1 class="hero-title">Make it<br>simple.</h1>
-            <p class="hero-sub">작고 단정한 것들을 만들고 기록합니다.</p>
-          </div>
-          <div class="hero-slide" data-slide hidden>
-            <p class="eyebrow">Day by day</p>
-            <p class="hero-title">Slow &amp;<br>steady.</p>
-            <p class="hero-sub">매일 조금씩, 오래 가는 방식으로 일합니다.</p>
-          </div>
-          <div class="hero-slide" data-slide hidden>
-            <p class="eyebrow">Nice to meet you</p>
-            <p class="hero-title">Say<br>hello.</p>
-            <p class="hero-sub">함께 이야기 나누고 싶다면 편하게 연락 주세요.</p>
-          </div>
-          <a class="btn" href="#about">더 알아보기</a>
+        <div class="intro__sprig" data-sprig="intro"></div>
+
+        <div class="intro__copy">
+          <h1 class="intro__title" id="intro-title" tabindex="-1">나는 어떤 식물일까요?</h1>
+          <p class="intro__lead">당신의 마음속에는<br>어떤 식물이 자라고 있을까요?</p>
+          <p class="intro__desc">18개의 질문으로 알아보는 나의 성향 이야기</p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <span class="shape shape--ring"></span>
-          <span class="shape shape--slab"></span>
-          <span class="shape shape--cube"></span>
-          <span class="shape shape--board"></span>
-          <span class="shape shape--orb"><svg class="icon"><use href="#i-person"/></svg></span>
-          <span class="shape shape--pear"></span>
-          <span class="shape shape--dot"></span>
-        </div>
-      </div>
-
-      <div class="dots" role="group" aria-label="인사말 넘기기">
-        <button class="dot is-active" type="button" aria-label="인사말 1" aria-pressed="true"></button>
-        <button class="dot" type="button" aria-label="인사말 2" aria-pressed="false"></button>
-        <button class="dot" type="button" aria-label="인사말 3" aria-pressed="false"></button>
-      </div>
-    </section>
-  </div>
-
-  <main id="main">
-
-    <!-- 2. 소개 -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="about-card reveal">
-          <h2 class="section-title" id="about-title">About</h2>
-          <p class="section-sub">나에 대하여</p>
-          <p class="body-text">
-            안녕하세요, [이름]입니다. 이 자리에는 나를 소개하는 짧은 글이 들어갑니다.
-            무엇을 좋아하고, 어떤 일을 하며, 어떤 태도로 작업하는지 서너 문장으로 담백하게 적어 보세요.
-          </p>
-          <a class="btn btn--sm" href="#works">작업 보기</a>
-        </div>
-
-        <!-- 이미지 교체: div 안의 svg를 지우고 <img src="..." alt="..."> 를 넣으세요 -->
-        <div class="media media--blue about-portrait reveal" role="img" aria-label="프로필 사진 자리">
-          <svg class="icon icon--lg"><use href="#i-person"/></svg>
-        </div>
-
-        <div class="about-stack">
-          <div class="media media--warm reveal" role="img" aria-label="사진 자리 1"><svg class="icon"><use href="#i-cup"/></svg></div>
-          <div class="media media--blue reveal" role="img" aria-label="사진 자리 2"><svg class="icon"><use href="#i-book"/></svg></div>
-          <div class="media media--grey reveal" role="img" aria-label="사진 자리 3"><svg class="icon"><use href="#i-plant"/></svg></div>
+        <div class="intro__cta">
+          <button class="btn btn--ivory" type="button" data-action="start">테스트 시작하기</button>
+          <p class="intro__time">약 2~3분 소요</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. 하는 일 -->
-    <section class="section practice" aria-labelledby="practice-title">
-      <div class="container practice-inner">
-        <div class="practice-head reveal">
-          <h2 class="statement" id="practice-title">작고 단정한 것들을<br><em>오래</em> 만듭니다.</h2>
-          <svg class="practice-illust" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plant"/></svg>
-        </div>
-        <ul class="practice-list">
-          <li class="reveal"><span class="practice-name">Make</span><span class="practice-desc">직접 만들고 다듬는 일. 하는 일을 한 줄로 적어 주세요.</span></li>
-          <li class="reveal"><span class="practice-name">Write</span><span class="practice-desc">생각을 글로 정리하는 일. 두 번째 분야를 적어 주세요.</span></li>
-          <li class="reveal"><span class="practice-name">Record</span><span class="practice-desc">일상을 사진으로 남기는 일. 세 번째 분야를 적어 주세요.</span></li>
-        </ul>
+    <!-- 2. 문항 -->
+    <section class="screen screen--question" data-screen="question" hidden aria-labelledby="question-text">
+      <header class="topbar">
+        <button class="topbar__back" type="button" data-action="back" aria-label="이전 문항으로">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="topbar__count" aria-live="polite"><span data-ref="qCurrent">01</span><span class="topbar__sep">/</span><span data-ref="qTotal">18</span></p>
+        <span class="topbar__spacer" aria-hidden="true"></span>
+      </header>
+      <div class="progress" aria-hidden="true"><span class="progress__bar" data-ref="progressBar"></span></div>
+
+      <div class="question" data-ref="questionBody">
+        <h2 class="question__text" id="question-text" data-ref="questionText" tabindex="-1"></h2>
+        <div class="answers" role="radiogroup" aria-labelledby="question-text" data-ref="answers"></div>
       </div>
     </section>
 
-    <!-- 4. 작업 -->
-    <section class="section works" id="works" aria-labelledby="works-title">
-      <div class="works-layout">
-        <div class="works-side">
-          <h2 class="section-title" id="works-title">Works</h2>
-          <p class="section-sub">작업 모음</p>
+    <!-- 3. 키워드 -->
+    <section class="screen screen--keywords" data-screen="keywords" hidden aria-labelledby="keywords-title">
+      <header class="topbar">
+        <button class="topbar__back" type="button" data-action="back" aria-label="이전 문항으로">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="topbar__count topbar__count--label">마지막 단계</p>
+        <span class="topbar__spacer" aria-hidden="true"></span>
+      </header>
+      <div class="progress" aria-hidden="true"><span class="progress__bar is-full"></span></div>
 
-          <div class="work-list" role="tablist" aria-label="작업 목록" aria-orientation="vertical">
-            <button class="work-item is-active" type="button" role="tab" id="tab-1" aria-controls="work-1" aria-selected="true">
-              <span class="work-item-name">Project<br>One</span>
-              <span class="work-item-thumb media media--blue"><svg class="icon"><use href="#i-layout"/></svg></span>
-            </button>
-            <button class="work-item" type="button" role="tab" id="tab-2" aria-controls="work-2" aria-selected="false" tabindex="-1">
-              <span class="work-item-name">Project<br>Two</span>
-              <span class="work-item-thumb media media--warm"><svg class="icon"><use href="#i-book"/></svg></span>
-            </button>
-            <button class="work-item" type="button" role="tab" id="tab-3" aria-controls="work-3" aria-selected="false" tabindex="-1">
-              <span class="work-item-name">Project<br>Three</span>
-              <span class="work-item-thumb media media--grey"><svg class="icon"><use href="#i-camera"/></svg></span>
-            </button>
-            <button class="work-item" type="button" role="tab" id="tab-4" aria-controls="work-4" aria-selected="false" tabindex="-1">
-              <span class="work-item-name">Project<br>Four</span>
-              <span class="work-item-thumb media media--blue"><svg class="icon"><use href="#i-pen"/></svg></span>
-            </button>
-          </div>
-        </div>
+      <div class="keywords">
+        <h2 class="keywords__title" id="keywords-title" tabindex="-1">나를 가장 잘 표현하는 단어는?</h2>
+        <p class="keywords__sub">평소의 나와 가장 가깝다고 느껴지는<br>키워드 3개를 골라주세요.</p>
+        <div class="chips" role="group" aria-labelledby="keywords-title" data-ref="chips"></div>
+      </div>
 
-        <div class="works-panel">
-          <!-- 작업 하나 = article 하나. 목록 버튼(tab-N)과 id(work-N)를 짝 맞춰 주세요 -->
-          <article class="work" id="work-1" role="tabpanel" aria-labelledby="tab-1">
-            <div class="work-main">
-              <div class="media media--stage work-image" role="img" aria-label="Project One 대표 이미지 자리"><svg class="icon icon--lg"><use href="#i-layout"/></svg></div>
-              <div class="work-info">
-                <h3 class="work-title">Project One</h3>
-                <p class="work-meta">2026 · 카테고리</p>
-                <p class="body-text">프로젝트에 대한 짧은 설명을 적는 자리입니다. 무엇을, 왜, 어떻게 만들었는지 두세 문장으로 정리해 보세요.</p>
-                <ul class="chips" aria-label="키워드"><li>#기획</li><li>#디자인</li></ul>
-                <a class="btn" href="#">자세히 보기</a>
-              </div>
-            </div>
-            <dl class="work-notes">
-              <div><dt>역할</dt><dd>담당한 역할</dd></div>
-              <div><dt>기간</dt><dd>2026.01 – 03</dd></div>
-              <div><dt>도구</dt><dd>사용한 도구</dd></div>
-            </dl>
-          </article>
-
-          <article class="work" id="work-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-            <div class="work-main">
-              <div class="media media--stage media--stage-warm work-image" role="img" aria-label="Project Two 대표 이미지 자리"><svg class="icon icon--lg"><use href="#i-book"/></svg></div>
-              <div class="work-info">
-                <h3 class="work-title">Project Two</h3>
-                <p class="work-meta">2025 · 카테고리</p>
-                <p class="body-text">두 번째 작업 설명을 적는 자리입니다. 결과물과 함께 과정에서 배운 점을 한 줄 덧붙이면 좋아요.</p>
-                <ul class="chips" aria-label="키워드"><li>#글</li><li>#편집</li></ul>
-                <a class="btn" href="#">자세히 보기</a>
-              </div>
-            </div>
-            <dl class="work-notes">
-              <div><dt>역할</dt><dd>담당한 역할</dd></div>
-              <div><dt>기간</dt><dd>2025.09 – 12</dd></div>
-              <div><dt>도구</dt><dd>사용한 도구</dd></div>
-            </dl>
-          </article>
-
-          <article class="work" id="work-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-            <div class="work-main">
-              <div class="media media--stage media--stage-grey work-image" role="img" aria-label="Project Three 대표 이미지 자리"><svg class="icon icon--lg"><use href="#i-camera"/></svg></div>
-              <div class="work-info">
-                <h3 class="work-title">Project Three</h3>
-                <p class="work-meta">2025 · 카테고리</p>
-                <p class="body-text">세 번째 작업 설명을 적는 자리입니다. 사진이나 기록 작업이라면 장소와 시기를 함께 적어 보세요.</p>
-                <ul class="chips" aria-label="키워드"><li>#사진</li><li>#기록</li></ul>
-                <a class="btn" href="#">자세히 보기</a>
-              </div>
-            </div>
-            <dl class="work-notes">
-              <div><dt>역할</dt><dd>담당한 역할</dd></div>
-              <div><dt>기간</dt><dd>2025.04 – 06</dd></div>
-              <div><dt>도구</dt><dd>사용한 도구</dd></div>
-            </dl>
-          </article>
-
-          <article class="work" id="work-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-            <div class="work-main">
-              <div class="media media--stage work-image" role="img" aria-label="Project Four 대표 이미지 자리"><svg class="icon icon--lg"><use href="#i-pen"/></svg></div>
-              <div class="work-info">
-                <h3 class="work-title">Project Four</h3>
-                <p class="work-meta">2024 · 카테고리</p>
-                <p class="body-text">네 번째 작업 설명을 적는 자리입니다. 작업이 더 많아지면 목록 버튼과 article을 하나씩 추가하면 됩니다.</p>
-                <ul class="chips" aria-label="키워드"><li>#실험</li><li>#사이드</li></ul>
-                <a class="btn" href="#">자세히 보기</a>
-              </div>
-            </div>
-            <dl class="work-notes">
-              <div><dt>역할</dt><dd>담당한 역할</dd></div>
-              <div><dt>기간</dt><dd>2024.10 – 11</dd></div>
-              <div><dt>도구</dt><dd>사용한 도구</dd></div>
-            </dl>
-          </article>
-
-          <div class="work-nav">
-            <button class="arrow" type="button" data-step="-1" aria-label="이전 작업"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
-            <span class="work-count"><span data-current>1</span> / <span data-total>4</span></span>
-            <button class="arrow" type="button" data-step="1" aria-label="다음 작업"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
-          </div>
-        </div>
+      <div class="dock">
+        <p class="dock__count" data-ref="keywordCount" aria-live="polite"><b>0</b> / 3</p>
+        <button class="btn btn--forest" type="button" data-action="submit-keywords" disabled>결과 보기</button>
       </div>
     </section>
 
-    <!-- 5. 요즘 -->
-    <section class="section moments" id="moments" aria-labelledby="moments-title">
-      <div class="container moments-grid">
-        <div class="moments-side">
-          <h2 class="section-title" id="moments-title">Moments</h2>
-          <p class="section-sub">요즘의 기록</p>
+    <!-- 3-1. 동점일 때만 나오는 추가 질문 -->
+    <section class="screen screen--tiebreak" data-screen="tiebreak" hidden aria-labelledby="tiebreak-title">
+      <header class="topbar">
+        <button class="topbar__back" type="button" data-action="back" aria-label="키워드 선택으로">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="topbar__count topbar__count--label" data-ref="tiebreakEyebrow"></p>
+        <span class="topbar__spacer" aria-hidden="true"></span>
+      </header>
+      <div class="progress" aria-hidden="true"><span class="progress__bar is-full"></span></div>
 
-          <ul class="now-list">
-            <li class="now-item reveal">
-              <span class="now-dots" aria-hidden="true"><i class="c-blue"></i><i class="c-warm"></i></span>
-              <span class="now-text"><strong>읽는 중</strong><span>책 제목</span></span>
-              <span class="now-thumb media media--blue"><svg class="icon"><use href="#i-book"/></svg></span>
-            </li>
-            <li class="now-item reveal">
-              <span class="now-dots" aria-hidden="true"><i class="c-warm"></i><i class="c-soft"></i></span>
-              <span class="now-text"><strong>듣는 중</strong><span>앨범 / 아티스트</span></span>
-              <span class="now-thumb media media--warm"><svg class="icon"><use href="#i-music"/></svg></span>
-            </li>
-            <li class="now-item reveal">
-              <span class="now-dots" aria-hidden="true"><i class="c-soft"></i><i class="c-blue"></i></span>
-              <span class="now-text"><strong>배우는 중</strong><span>새로 배우는 것</span></span>
-              <span class="now-thumb media media--grey"><svg class="icon"><use href="#i-pen"/></svg></span>
-            </li>
-            <li class="now-item reveal">
-              <span class="now-dots" aria-hidden="true"><i class="c-blue"></i><i class="c-soft"></i></span>
-              <span class="now-text"><strong>자주 가는 곳</strong><span>좋아하는 장소</span></span>
-              <span class="now-thumb media media--blue"><svg class="icon"><use href="#i-pin"/></svg></span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="moments-card reveal">
-          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-          <blockquote class="quote">
-            <p>좋아하는 문장이나,<br>나를 설명하는 한 줄을 적어 두는 자리.</p>
-            <footer>— 출처</footer>
-          </blockquote>
-          <ul class="chips" aria-label="태그"><li>#요즘</li><li>#좋아하는것</li><li>#기록</li></ul>
-
-          <div class="gallery">
-            <div class="gallery-head">
-              <h3>Gallery</h3>
-              <span>최근에 남긴 장면들</span>
-            </div>
-            <ul class="gallery-grid">
-              <li><div class="media media--blue" role="img" aria-label="갤러리 사진 1"><svg class="icon"><use href="#i-photo"/></svg></div><span>기록 01</span></li>
-              <li><div class="media media--warm" role="img" aria-label="갤러리 사진 2"><svg class="icon"><use href="#i-cup"/></svg></div><span>기록 02</span></li>
-              <li><div class="media media--grey" role="img" aria-label="갤러리 사진 3"><svg class="icon"><use href="#i-plant"/></svg></div><span>기록 03</span></li>
-              <li><div class="media media--blue" role="img" aria-label="갤러리 사진 4"><svg class="icon"><use href="#i-camera"/></svg></div><span>기록 04</span></li>
-            </ul>
-          </div>
-        </div>
+      <div class="question">
+        <h2 class="question__text" id="tiebreak-title" data-ref="tiebreakTitle" tabindex="-1"></h2>
+        <div class="answers answers--sentences" role="radiogroup" aria-labelledby="tiebreak-title" data-ref="tiebreakOptions"></div>
       </div>
+    </section>
+
+    <!-- 4. 결과 분석 -->
+    <section class="screen screen--loading" data-screen="loading" hidden aria-live="polite">
+      <div class="loading">
+        <div class="loading__sprig" data-sprig="loading"></div>
+        <p class="loading__text">당신의 마음을 닮은 식물을<br>찾고 있어요.</p>
+      </div>
+    </section>
+
+    <!-- 5. 결과 -->
+    <section class="screen screen--result" data-screen="result" hidden aria-labelledby="result-title">
+      <article class="postcard" data-ref="postcard">
+        <img class="postcard__logo" src="/assets/brand/about-logo.svg" alt="ABout" width="276" height="69">
+        <p class="postcard__eyebrow">당신의 마음을 닮은 식물은</p>
+        <figure class="postcard__plant">
+          <img data-ref="resultImage" alt="" width="1200" height="1600" decoding="async">
+        </figure>
+        <p class="postcard__latin" data-ref="resultLatin"></p>
+        <h1 class="postcard__title" id="result-title" data-ref="resultTitle" tabindex="-1"></h1>
+        <ul class="postcard__keywords" data-ref="resultKeywords" aria-label="대표 키워드"></ul>
+        <p class="postcard__quote" data-ref="resultQuote"></p>
+      </article>
+
+      <div class="report" data-ref="report"></div>
+
+      <div class="actions">
+        <button class="btn btn--forest" type="button" data-action="save-image">결과 이미지 저장하기</button>
+        <button class="btn btn--line" type="button" data-action="share">공유하기</button>
+        <button class="btn btn--text" type="button" data-action="restart">다시 테스트하기</button>
+      </div>
+
+      <footer class="result-footer">
+        <p class="disclaimer">본 테스트는 자기 이해를 돕기 위한 간이 성향 테스트입니다.</p>
+      </footer>
     </section>
   </main>
 
-  <!-- 6. 연락 -->
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="contact-head reveal">
-        <div>
-          <h2 class="section-title">Contact</h2>
-          <p class="section-sub">연락하기</p>
-        </div>
-        <p class="contact-lead">함께 이야기 나누고 싶다면<br>언제든 편하게 연락 주세요.</p>
-        <a class="btn btn--solid" href="mailto:hello@example.com">메일 보내기</a>
-      </div>
-
-      <div class="footer-cols">
-        <div>
-          <h3>Email</h3>
-          <p><a href="mailto:hello@example.com">hello@example.com</a></p>
-        </div>
-        <div>
-          <h3>Elsewhere</h3>
-          <ul>
-            <li><a href="#">Instagram</a></li>
-            <li><a href="#">GitHub</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Based in</h3>
-          <p>[도시], Korea</p>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span class="logo logo--lg"><span class="logo-mark" aria-hidden="true"></span>about</span>
-        <small>&copy; 2026 [이름]</small>
+  <!-- 이미지 저장이 바로 되지 않는 브라우저(인앱 브라우저 등)용 미리보기 -->
+  <div class="sheet" data-ref="sheet" hidden>
+    <div class="sheet__backdrop" data-action="close-sheet"></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <p class="sheet__title" id="sheet-title">이미지를 길게 눌러 저장해 주세요</p>
+      <img class="sheet__image" data-ref="sheetImage" alt="결과 이미지">
+      <div class="sheet__actions">
+        <a class="btn btn--line" data-ref="sheetDownload" download>파일로 내려받기</a>
+        <button class="btn btn--text" type="button" data-action="close-sheet">닫기</button>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <script src="assets/js/main.js" defer></script>
+  <div class="toast" data-ref="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">이 테스트는 자바스크립트를 켜야 이용할 수 있어요.</p>
+  </noscript>
 </body>
 </html>
