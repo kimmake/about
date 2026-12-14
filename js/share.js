@@ -9,9 +9,9 @@ export const STORY_HEIGHT = 1920;
 const COLORS = {
   cream: '#F4F1DE',
   forest: '#133D28',
-  lime: '#C1D76F',
-  sage: '#E2E9C8',
-  olive: '#5F7F27',
+  lime: '#CFD9A2',
+  sage: '#E6E5D3',
+  olive: '#5C6F45',
   ink: '#133D28',
   ink2: '#4B6452',
   ink3: '#7C8F7D',
@@ -30,6 +30,16 @@ function loadImage(src) {
     img.onerror = () => reject(new Error(`이미지를 불러오지 못했어요: ${src}`));
     img.src = src;
   });
+}
+
+/** 이미지를 상자에 꽉 차게(cover) 그립니다. fx, fy는 잘라 낼 기준점(0~1). */
+function drawCover(ctx, img, x, y, w, h, fx = 0.5, fy = 0.5) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  const scale = Math.max(w / iw, h / ih);
+  const sw = w / scale;
+  const sh = h / scale;
+  ctx.drawImage(img, (iw - sw) * fx, (ih - sh) * fy, sw, sh, x, y, w, h);
 }
 
 async function ensureFonts() {
@@ -106,7 +116,13 @@ function archPath(ctx, x, y, w, h, r) {
  * @returns {Promise<HTMLCanvasElement>}
  */
 export async function drawStoryCanvas(data) {
-  const [, plant, logo] = await Promise.all([ensureFonts(), loadImage(data.imageSrc), loadImage(data.logoSrc)]);
+  const [, plant, logo, wall, garden] = await Promise.all([
+    ensureFonts(),
+    loadImage(data.imageSrc),
+    loadImage(data.logoSrc),
+    loadImage('/assets/intro/wall.webp').catch(() => null),
+    loadImage('/assets/intro/garden.webp').catch(() => null),
+  ]);
 
   const W = STORY_WIDTH;
   const H = STORY_HEIGHT;
@@ -118,16 +134,24 @@ export async function drawStoryCanvas(data) {
   ctx.textBaseline = 'alphabetic';
   const cx = W / 2;
 
-  // 바탕(크림) + 위 초록 블록 + 물결 끝선
+  // 바탕(크림) + 위: 첫 화면과 같은 짙은 초록 석회벽 + 크림색 물결 끝선
   ctx.fillStyle = COLORS.cream;
   ctx.fillRect(0, 0, W, H);
   const topH = 900;
   const bump = 27;
-  ctx.fillStyle = COLORS.forest;
+  ctx.fillStyle = '#1D3A27';
   ctx.fillRect(0, 0, W, topH);
+  if (wall) drawCover(ctx, wall, 0, 0, W, topH, 0.5, 0.4);
+  const shade = ctx.createLinearGradient(0, 0, 0, topH);
+  shade.addColorStop(0, 'rgba(8, 24, 14, 0.56)');
+  shade.addColorStop(0.55, 'rgba(8, 24, 14, 0.36)');
+  shade.addColorStop(1, 'rgba(8, 24, 14, 0.3)');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, W, topH);
+  ctx.fillStyle = COLORS.cream;
   for (let x = bump; x < W + bump; x += bump * 2) {
     ctx.beginPath();
-    ctx.arc(x, topH, bump, 0, Math.PI * 2);
+    ctx.arc(x, topH, bump, Math.PI, 0);
     ctx.fill();
   }
 
@@ -147,12 +171,19 @@ export async function drawStoryCanvas(data) {
   ctx.lineWidth = 4;
   archPath(ctx, arch.x - 16, arch.y - 16, arch.w + 32, arch.h + 32, 58);
   ctx.stroke();
-  archPath(ctx, arch.x, arch.y, arch.w, arch.h, 46);
-  ctx.fillStyle = COLORS.sage;
-  ctx.fill();
+  // 창 안: 아침 햇살이 드는 정원(흐리게) + 가운데로 퍼지는 따뜻한 빛
   ctx.save();
   archPath(ctx, arch.x, arch.y, arch.w, arch.h, 46);
   ctx.clip();
+  ctx.fillStyle = '#E8E5D0';
+  ctx.fillRect(arch.x, arch.y, arch.w, arch.h);
+  if (garden) drawCover(ctx, garden, arch.x, arch.y, arch.w, arch.h, 0.5, 0.6);
+  const haze = ctx.createRadialGradient(cx, arch.y + arch.h * 0.52, 0, cx, arch.y + arch.h * 0.52, arch.h * 0.62);
+  haze.addColorStop(0, 'rgba(255, 248, 230, 0.9)');
+  haze.addColorStop(0.68, 'rgba(255, 248, 230, 0.66)');
+  haze.addColorStop(1, 'rgba(255, 248, 230, 0.5)');
+  ctx.fillStyle = haze;
+  ctx.fillRect(arch.x, arch.y, arch.w, arch.h);
   const plantH = arch.h * 0.96;
   const plantW = plantH * (plant.naturalWidth / plant.naturalHeight || 0.75);
   ctx.drawImage(plant, cx - plantW / 2, arch.y + arch.h - plantH, plantW, plantH);

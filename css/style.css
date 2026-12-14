@@ -10,10 +10,12 @@
   --paper: #fbfaf2;
   --forest: #133d28;
   --forest-2: #245539;
-  --lime: #c1d76f;
-  --lime-2: #e3ecb6;
-  --sage: #e2e9c8;
-  --olive: #5f7f27; /* 크림 위에서 읽히는 진한 연두 (숫자 등) */
+  --lime: #cfd9a2; /* 피스타치오 (첫 화면 '꽃' 글자와 같은 결) */
+  --lime-2: #e5e8cf;
+  --sage: #e6e5d3;
+  --olive: #5c6f45; /* 크림 위에서 읽히는 차분한 올리브 (숫자 등) */
+  --wall: linear-gradient(180deg, rgba(8, 24, 14, 0.56), rgba(8, 24, 14, 0.36) 55%, rgba(8, 24, 14, 0.3)), #1d3a27 url('/assets/intro/wall.webp') 50% 40% / cover no-repeat;
+  --haze: radial-gradient(72% 60% at 50% 52%, rgba(255, 248, 230, 0.9), rgba(255, 248, 230, 0.66) 68%, rgba(255, 248, 230, 0.5)), #e8e5d0 url('/assets/intro/garden.webp') 50% 60% / cover no-repeat;
 
   --ink: #133d28;
   --ink-2: #4b6452;
@@ -107,21 +109,22 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 .scallop {
   position: relative;
   z-index: 1;
-  background: var(--forest);
+  background: var(--wall); /* 첫 화면과 같은 짙은 초록 석회벽 */
   color: var(--on);
 }
+/* 아래 끝은 크림색 물결이 벽 위로 올라옵니다 (첫 화면과 같은 모양) */
 .scallop::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(100% - 1px);
-  height: 11px;
-  background: radial-gradient(circle at 50% 1px, var(--forest) 10px, transparent 10.5px) 0 0 / 20px 11px repeat-x;
+  bottom: -1px;
+  height: 12px;
+  background: radial-gradient(circle at 50% 100%, var(--cream) 10px, transparent 10.5px) 0 0 / 20px 12px repeat-x;
   pointer-events: none;
 }
 
-/* 아치 창: 위는 반원, 아래는 살짝 둥근 사각형. 바깥에 연두 테두리를 한 겹 */
+/* 아치 창: 위는 반원, 아래는 살짝 둥근 사각형. 바깥에 칠한 원목 같은 세이지 테두리 */
 .arch {
   position: relative;
   z-index: 2;
@@ -131,7 +134,7 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
   content: '';
   position: absolute;
   inset: -7px;
-  border: 1.5px solid var(--lime);
+  border: 1.5px solid rgba(207, 217, 162, 0.9);
   border-radius: 999px 999px 30px 30px;
   pointer-events: none;
 }
@@ -141,7 +144,9 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
   height: 100%;
   overflow: hidden;
   border-radius: 999px 999px 24px 24px;
-  background: var(--sage);
+  clip-path: inset(0 round 999px 999px 24px 24px);
+  background: var(--haze); /* 아침 햇살이 드는 정원 */
+  box-shadow: inset 0 0 0 1px rgba(19, 61, 40, 0.14), inset 0 10px 18px rgba(19, 40, 24, 0.16);
 }
 
 .btn {
@@ -176,7 +181,7 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 }
 @media (hover: hover) {
   .btn--primary:hover { background: var(--forest-2); }
-  .btn--lime:hover { background: #cbe07c; }
+  .btn--lime:hover { background: #d8e0b0; }
 }
 
 /* ---------------------------------------------------------
@@ -826,9 +831,8 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
   display: grid;
   place-items: center;
   padding: 26px 0 8px;
-  background: var(--forest);
-  color: var(--lime);
-  --sprig-fill: rgba(193, 215, 111, 0.35);
+  color: #3f5c40;
+  --sprig-fill: rgba(63, 92, 64, 0.22);
   --grow: 1.35s;
 }
 .arch--loading .sprig { width: 72px; }
@@ -875,6 +879,7 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
   object-position: 50% 100%;
 }
 .screen--result.is-revealing .arch--result img { animation: bloom-up 1s 0.1s var(--ease) both; }
+
 
 @keyframes bloom-up {
   from { opacity: 0; transform: translateY(14px) scale(0.97); }
@@ -967,7 +972,7 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
   margin-top: 10px;
   padding: 26px 22px 28px;
   border-radius: 28px;
-  background: var(--forest);
+  background: var(--wall);
   color: var(--on);
   text-align: center;
 }
