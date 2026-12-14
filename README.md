@@ -102,7 +102,7 @@ SVG의 `width`·`height` 속성을 꼭 남겨 주세요. 저장 이미지를 그
 
 - 색: 깊은 초록 `#133D28`, 피스타치오 `#C1D76F`, 크림 `#F4F1DE` (`css/style.css` 의 `:root`)
 - 화면 위쪽은 초록 블록(끝선은 물결 모양), 아래는 크림 바탕. 꽃 그림은 아치 모양 창 안에 둡니다.
-- 첫 화면: 닫힌 창문이 바람에 덜컹이다 양쪽으로 열리고, 안에 어떤 꽃인지 모를 그림자가 비칩니다. 그림자는 9가지 꽃 모양으로 천천히 바뀌고, 결과 화면에서 같은 아치 창에 색이 있는 꽃으로 나타납니다. 움직임 줄이기 설정에서는 처음부터 열린 창으로 보입니다.
+- 첫 화면: 짙은 초록 석회벽 앞의 아치형 원목 문(세이지 그린 칠, 황동 손잡이)이 바람에 덜컹이다 양쪽으로 열리고, 아침 햇살이 드는 정원 앞에 어떤 꽃인지 모를 그림자가 비칩니다. 그림자는 9가지 꽃 모양으로 천천히 바뀌고, 결과 화면에서 같은 아치 창에 색이 있는 꽃으로 나타납니다. 움직임 줄이기 설정에서는 처음부터 열린 창으로 보입니다.
 - 글꼴: 제목·문항은 마루 부리 Bold, 본문은 Pretendard, 학명·진행 숫자는 Cormorant Garamond Italic
 
 ## 일러스트
@@ -114,6 +114,7 @@ npm run plants            # 9종 모두
 npm run plants lily daisy # 일부만
 npm run thumbs            # 축소본 다시 만들기
 python3 scripts/make-silhouettes.py   # 첫 화면 꽃 그림자 다시 만들기
+python3 scripts/make-intro-photos.py  # 첫 화면 사진(벽·문·정원) WebP 다시 만들기
 ```
 
 ## 테스트
@@ -153,3 +154,13 @@ npm run qr -- https://새-배포-주소
 
 - 글꼴: SIL Open Font License 1.1 (`assets/fonts/LICENSE.md`)
 - 일러스트와 코드: ABout
+
+## 첫 화면 사진 소재
+
+`assets/intro/` 의 벽·문·정원 사진은 이미지 생성 도구로 만든 이미지입니다(실제 촬영 사진이 아님). 원본은 `assets/intro/source/` 에 있고 배포에는 포함하지 않습니다.
+
+| 파일 | 내용 | 만든 곳 |
+| --- | --- | --- |
+| wall.webp | 짙은 초록 석회벽, 나뭇잎 그림자 | Higgsfield |
+| garden.webp | 아침 햇살이 드는 정원(백합·해바라기·동백·들꽃) | Higgsfield |
+| door.webp | 세이지 그린 칠 원목 아치 양개문 | Canva |
