@@ -161,7 +161,7 @@ export async function drawStoryCanvas(data) {
   ctx.drawImage(logo, cx - logoW / 2, 168, logoW, logoH);
   ctx.fillStyle = COLORS.on2;
   ctx.font = `500 34px ${FONT_BODY}`;
-  ctx.fillText('당신의 마음을 닮은 식물은', cx, 336);
+  ctx.fillText('당신의 마음을 닮은 꽃은', cx, 336);
 
   // 아치 창 + 꽃 일러스트
   const arch = { w: 600, h: 790 };

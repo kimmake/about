@@ -2,7 +2,7 @@
   "name": "about-flower-test",
   "private": true,
   "type": "module",
-  "description": "ABout 청년 카운슬링 레이블 — 에니어그램 식물 성향 테스트 (정적 사이트)",
+  "description": "ABout 청년 카운슬링 레이블 — 에니어그램 꽃 성향 테스트 (정적 사이트)",
   "scripts": {
     "dev": "node scripts/serve.mjs 4173",
     "test": "node --test tests/scoring.test.mjs",

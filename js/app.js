@@ -663,7 +663,7 @@ async function onShare() {
   sharing = true;
   const title = resultTitle(state.resultType);
   const name = RESULTS[state.resultType].name;
-  const text = `나의 마음을 닮은 식물은 '${title}'${copulaFor(name)}.\n당신의 마음을 닮은 식물은 무엇일까요?`;
+  const text = `나의 마음을 닮은 꽃은 '${title}'${copulaFor(name)}.\n당신의 마음을 닮은 꽃은 무엇일까요?`;
   try {
     const outcome = await shareLink({ title: '나는 어떤 꽃일까요? · ABout', text, url: `${location.origin}/` });
     if (outcome === 'copied') toast('링크를 복사했어요. 원하는 곳에 붙여 넣어 주세요.');

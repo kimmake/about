@@ -27,7 +27,7 @@ import { CORE_MOTIVES } from '../js/data/tiebreak.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const FORBIDDEN = ['체험권', '머랭', '지원금', '보조금', '리뷰', '후기', '신청', '마음 식물도감', '검증', '이벤트', '증정', '무료', '상담 예약', '회원가입', '전화번호', '18개의 질문', '식물일까요'];
+const FORBIDDEN = ['체험권', '머랭', '지원금', '보조금', '리뷰', '후기', '신청', '마음 식물도감', '검증', '이벤트', '증정', '무료', '상담 예약', '회원가입', '전화번호', '18개의 질문', '식물'];
 const INTRO_TITLE = '나는 어떤 꽃일까요?';
 const ROUNDS = 3;
 const VIEWPORTS = [
@@ -233,6 +233,9 @@ await check('문항 18개·유형별 2개·연속 유형 없음 + 첫 화면 문
   assert.equal((await page.innerText('.intro-body__lead')).replace(/\s+/g, ' ').trim(), '당신의 마음속에는 어떤 꽃이 자라고 있을까요?');
   assert.equal(await page.locator('.window__inside img').count(), 9, '창문 속 꽃 그림자 9개');
   assert.equal(await page.locator('.window__door').count(), 2, '창문 문 두 짝');
+  assert.equal((await page.textContent('.loading__text')).trim(), '당신의 마음을 닮은 꽃을찾고 있어요.');
+  assert.equal((await page.textContent('.result-top__eyebrow')).trim(), '당신의 마음을 닮은 꽃은');
+  assert.ok(!(await page.content()).includes('식물'), '페이지 어디에도 "식물" 없음');
   await start(page);
   const questionScreenText = await page.textContent('[data-screen="question"]');
   assert.ok(!/유형/.test(questionScreenText), '문항 화면에 유형 표기가 없어야 함');
@@ -512,6 +515,7 @@ await check('공유하기: 공유 기능이 없으면 링크 복사', async () =
   await page.waitForFunction(() => document.querySelector('[data-ref="toast"]').classList.contains('is-visible'));
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   assert.ok(copied.includes(`'${titleOf(6)}'예요.`), copied);
+  assert.ok(copied.includes('나의 마음을 닮은 꽃은') && !copied.includes('식물'), copied);
   assert.ok(copied.includes(`${base}/`), copied);
   await page.context().close();
 });
