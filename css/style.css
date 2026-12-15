@@ -1301,6 +1301,93 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
   .top__title { font-size: 25px; }
   .option { min-height: 58px; }
   .tile { height: clamp(60px, calc(var(--vh) * 10), 96px); font-size: 16px; }
+
+  /* 문항·키워드·추가 질문: 첫 화면처럼 넓게.
+     위에 진행 막대, 왼쪽 벽에 질문, 오른쪽 크림 카드에 선택지 */
+  .app[data-view='question'],
+  .app[data-view='keywords'],
+  .app[data-view='tiebreak'] {
+    max-width: none;
+    background: transparent;
+    box-shadow: none;
+  }
+  .screen--question,
+  .screen--keywords,
+  .screen--tiebreak {
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(360px, 500px);
+    grid-template-rows: auto auto 1fr auto auto auto 1fr;
+    grid-template-areas:
+      'bar     bar'
+      'prog    prog'
+      '.       card'
+      'eyebrow card'
+      'title   card'
+      'sub     card'
+      '.       card';
+    column-gap: clamp(48px, 6vw, 120px);
+    justify-content: center;
+    padding: 24px clamp(40px, 6vw, 96px) 40px;
+    background:
+      linear-gradient(90deg, rgba(8, 24, 14, 0.62) 0%, rgba(8, 24, 14, 0.4) 55%, rgba(8, 24, 14, 0.28) 100%),
+      #1d3a27 url('/assets/intro/wall.webp') 50% 40% / cover no-repeat;
+    color: var(--on);
+  }
+  .screen--question .flow,
+  .screen--keywords .flow,
+  .screen--question .top,
+  .screen--keywords .top,
+  .screen--tiebreak .top { display: contents; }
+  .screen--question .top::after,
+  .screen--keywords .top::after,
+  .screen--tiebreak .top::after { display: none; }
+
+  .screen--question .bar,
+  .screen--keywords .bar,
+  .screen--tiebreak .bar { grid-area: bar; }
+  .bar__logo { width: 84px; }
+  .screen--question .progress,
+  .screen--keywords .segments { grid-area: prog; margin-top: 14px; }
+
+  .screen--question .top__question,
+  .screen--keywords .top__title,
+  .screen--tiebreak .top__title { grid-area: title; align-self: start; }
+  .screen--tiebreak .top__eyebrow { grid-area: eyebrow; align-self: end; margin: 0; font-size: 14px; }
+  .screen--keywords .top__sub { grid-area: sub; align-self: start; }
+
+  .screen--question .top__question {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(28px, 2.5vw, 36px);
+    line-height: 1.48;
+  }
+  .screen--keywords .top__title,
+  .screen--tiebreak .top__title {
+    margin: 0;
+    font-size: clamp(28px, 2.5vw, 36px);
+    line-height: 1.42;
+  }
+  .screen--tiebreak .top__eyebrow + .top__title { margin-top: 10px; }
+  .screen--keywords .top__sub { margin-top: 14px; font-size: 16.5px; line-height: 1.7; }
+
+  /* 선택지 카드 */
+  .screen--question .body,
+  .screen--keywords .body,
+  .screen--tiebreak .body {
+    grid-area: card;
+    align-self: center;
+    flex: none;
+    margin: 32px 0 8px;
+    padding: 34px 34px 26px;
+    border-radius: 28px;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 30px 80px rgba(0, 0, 0, 0.38);
+  }
+  .screen--keywords .picked { margin-top: 0; padding-top: 24px; }
+  .screen--keywords .tile { height: clamp(60px, calc(var(--vh) * 9.4), 90px); }
 }
 
 @media (min-width: 960px) and (hover: hover) {

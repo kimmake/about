@@ -520,7 +520,10 @@ await check('공유하기: 공유 기능이 없으면 링크 복사', async () =
 for (const viewport of VIEWPORTS) {
   await check(`${viewport.width}×${viewport.height} 화면 넘침·잘림 없음 (모든 화면)`, async () => {
     const page = await newPage(viewport);
-    await page.waitForTimeout(300);
+    // 첫 화면 글·버튼이 올라오는 등장 애니메이션이 끝난 뒤 잽니다 (반복 애니메이션은 제외)
+    await page.evaluate(() => Promise.all(document.getAnimations()
+      .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime))
+      .map((a) => a.finished.catch(() => {}))));
     await assertNoOverflow(page, '메인');
     // 시작 버튼이 스크롤 없이 보이는지
     const cta = await page.$eval('[data-action="start"]', (b) => b.getBoundingClientRect().bottom);
@@ -642,6 +645,33 @@ await check('PC: 키보드 숫자로 끝까지 진행 + Backspace로 이전', as
   assert.match(title, /^\d\. /);
   assert.equal(page.errors.length, 0, page.errors.join('\n'));
   await page.context().close();
+});
+
+await check('PC: 문항·키워드는 왼쪽 질문 + 오른쪽 선택지 카드, 스크롤 없음', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 1280, height: 720 }]) {
+    const page = await newPage(viewport, { isMobile: false, hasTouch: false });
+    await start(page);
+    const layout = (screen, textSel) => page.evaluate(([s, t]) => {
+      const text = document.querySelector(`[data-screen="${s}"] ${t}`).getBoundingClientRect();
+      const card = document.querySelector(`[data-screen="${s}"] .body`).getBoundingClientRect();
+      const de = document.documentElement;
+      return {
+        side: text.right <= card.left,
+        inView: card.top >= 0 && card.bottom <= innerHeight && card.right <= innerWidth,
+        noScroll: de.scrollHeight <= innerHeight + 1 && de.scrollWidth <= innerWidth,
+      };
+    }, [screen, textSel]);
+    const label = `${viewport.width}×${viewport.height}`;
+    assert.deepEqual(await layout('question', '.top__question'), { side: true, inView: true, noScroll: true }, `${label} 문항`);
+    for (let i = 1; i <= 18; i++) {
+      await page.waitForFunction((k) => Number(document.querySelector('[data-ref="qCurrent"]').textContent) === k
+        && !document.querySelector('[data-ref="questionBody"]').classList.contains('is-leaving'), i);
+      await page.click('[data-ref="answers"] .option:nth-child(3)');
+    }
+    await waitRound(page, 0);
+    assert.deepEqual(await layout('keywords', '.top__title'), { side: true, inView: true, noScroll: true }, `${label} 키워드`);
+    await page.context().close();
+  }
 });
 
 await check('모바일에서는 키보드 안내 숨김', async () => {
