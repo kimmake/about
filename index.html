@@ -30,7 +30,7 @@
   <script type="module" src="/js/app.js"></script>
 </head>
 <body>
-  <main class="app" id="app">
+  <main class="app" id="app" data-view="intro">
 
     <!-- 1. 메인 -->
     <section class="screen screen--intro" data-screen="intro" aria-labelledby="intro-title">
@@ -39,7 +39,7 @@
           <img class="intro-hero__logo" src="/assets/brand/about-logo-ivory.svg" alt="ABout" width="300" height="104">
           <p class="intro-hero__label">청년 카운슬링 레이블</p>
         </div>
-        <h1 class="intro-hero__title" id="intro-title" tabindex="-1">나는 어떤 <em>꽃</em>일까요?</h1>
+        <h1 class="intro-hero__title" id="intro-title" tabindex="-1">나는 어떤 <br class="br-pc"><em>꽃</em>일까요?</h1>
         <div class="window" aria-hidden="true">
           <span class="window__spill"></span>
           <div class="window__inside" data-ref="introShadows"></div>
@@ -74,6 +74,7 @@
 
         <div class="body">
           <div class="options swap" role="radiogroup" aria-labelledby="question-text" data-ref="answers"></div>
+          <p class="kbd-hint" aria-hidden="true">키보드 숫자 <kbd>1</kbd>~<kbd>5</kbd>로도 고를 수 있어요 · <kbd>Backspace</kbd> 이전</p>
         </div>
       </div>
     </section>
@@ -100,6 +101,7 @@
             <p class="picked__label">고른 키워드</p>
             <div class="picked__slots" data-ref="pickedSlots"></div>
           </div>
+          <p class="kbd-hint" aria-hidden="true">키보드 숫자 <kbd>1</kbd>~<kbd>9</kbd>로도 고를 수 있어요 · <kbd>Backspace</kbd> 이전</p>
         </div>
       </div>
     </section>
@@ -120,6 +122,7 @@
 
       <div class="body">
         <div class="options options--sentences" role="radiogroup" aria-labelledby="tiebreak-title" data-ref="tiebreakOptions"></div>
+        <p class="kbd-hint" aria-hidden="true">키보드 숫자로도 고를 수 있어요 · <kbd>Backspace</kbd> 이전</p>
       </div>
     </section>
 

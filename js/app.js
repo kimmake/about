@@ -126,8 +126,11 @@ function invalidateResult() {
 /* =========================================================
    화면 전환 / 히스토리
    ========================================================= */
+const appRoot = document.getElementById('app');
+
 function showScreen(name) {
   if (name !== 'intro') stopShadows();
+  appRoot.dataset.view = name; // 넓은 화면에서 화면별 배치를 바꾸는 데 씁니다
   for (const screen of screens) {
     const on = screen.dataset.screen === name;
     if (on && screen.hidden) {
@@ -702,8 +705,32 @@ document.addEventListener('click', (event) => {
   action();
 });
 
+// PC: 숫자 키로 답 고르기, Backspace로 이전 화면
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !el.sheet.hidden) closeSheet();
+  if (event.key === 'Escape' && !el.sheet.hidden) {
+    closeSheet();
+    return;
+  }
+  if (!el.sheet.hidden || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (event.target.closest?.('input, textarea, [contenteditable="true"]')) return;
+  const screen = appRoot.dataset.view;
+  const lists = { question: el.answers, keywords: el.tiles, tiebreak: el.tiebreakOptions };
+
+  if (/^[1-9]$/.test(event.key) && lists[screen]) {
+    const items = lists[screen].querySelectorAll('.option, .tile');
+    const item = items[Number(event.key) - 1];
+    if (!item) return;
+    event.preventDefault();
+    item.focus({ preventScroll: true });
+    item.click();
+    return;
+  }
+  if (event.key === 'Backspace' && lists[screen]) {
+    const back = document.querySelector(`[data-screen="${screen}"]:not([hidden]) [data-action="back"]`);
+    if (!back) return;
+    event.preventDefault();
+    back.click();
+  }
 });
 
 /* =========================================================

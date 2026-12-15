@@ -585,6 +585,72 @@ await check('가장 긴 결과명(해바라기) 320px에서 잘림 없음 + 폰�
   await page.context().close();
 });
 
+await check('PC: 첫 화면 두 칸 배치·스크롤 없음·문짝이 화면 안에', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 1024, height: 768 }, { width: 1920, height: 1080 }]) {
+    const page = await newPage(viewport, { isMobile: false, hasTouch: false });
+    const label = `${viewport.width}×${viewport.height}`;
+    assert.equal((await page.textContent('#intro-title')).trim(), INTRO_TITLE);
+    await page.waitForTimeout(2800); // 문이 다 열릴 때까지
+    await assertFitsScreen(page, `PC 메인 ${label}`);
+    const box = await page.evaluate(() => {
+      const r = (sel) => document.querySelector(sel).getBoundingClientRect();
+      return {
+        vw: document.documentElement.clientWidth,
+        scrollW: document.documentElement.scrollWidth,
+        title: r('#intro-title'),
+        cta: r('[data-action="start"]'),
+        win: r('.window'),
+        doors: [...document.querySelectorAll('.window__door')].map((d) => d.getBoundingClientRect()),
+      };
+    });
+    assert.ok(box.scrollW <= box.vw + 1, `${label}: 가로 스크롤`);
+    assert.ok(box.title.right <= box.win.left, `${label}: 제목은 문 왼쪽`);
+    assert.ok(box.cta.right <= box.win.left, `${label}: 시작 버튼은 문 왼쪽`);
+    for (const d of box.doors) assert.ok(d.left >= 0 && d.right <= box.vw, `${label}: 열린 문짝이 화면 밖 (${Math.round(d.left)}~${Math.round(d.right)})`);
+    assert.equal(page.errors.length, 0, page.errors.join('\n'));
+    await page.context().close();
+  }
+});
+
+await check('PC: 키보드 숫자로 끝까지 진행 + Backspace로 이전', async () => {
+  const page = await newPage({ width: 1440, height: 900 }, { isMobile: false, hasTouch: false });
+  await start(page);
+  assert.ok(await page.isVisible('[data-screen="question"] .kbd-hint'), 'PC에서 키보드 안내 보임');
+  const waitQ = (n) => page.waitForFunction((k) => {
+    const body = document.querySelector('[data-ref="questionBody"]');
+    return Number(document.querySelector('[data-ref="qCurrent"]').textContent) === k && !body.classList.contains('is-leaving');
+  }, n);
+  await page.keyboard.press('3');
+  await waitQ(2);
+  await page.keyboard.press('Backspace');
+  await waitQ(1);
+  assert.equal(await page.getAttribute('[data-ref="answers"] .option:nth-child(3)', 'aria-checked'), 'true', '이전 답 유지');
+  for (let i = 1; i <= 18; i++) {
+    await waitQ(i);
+    await page.keyboard.press('5');
+  }
+  for (let r = 0; r < ROUNDS; r++) {
+    await waitRound(page, r);
+    await page.keyboard.press('1');
+  }
+  const title = await submitAndGetResult(page).catch(async () => {
+    // 동점이면 추가 질문도 숫자 키로
+    await waitScreen(page, 'tiebreak');
+    await page.keyboard.press('1');
+    return submitAndGetResult(page);
+  });
+  assert.match(title, /^\d\. /);
+  assert.equal(page.errors.length, 0, page.errors.join('\n'));
+  await page.context().close();
+});
+
+await check('모바일에서는 키보드 안내 숨김', async () => {
+  const page = await newPage();
+  await start(page);
+  assert.equal(await page.isVisible('[data-screen="question"] .kbd-hint'), false);
+  await page.context().close();
+});
+
 await browser.close();
 server?.close();
 
